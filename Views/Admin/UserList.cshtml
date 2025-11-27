@@ -1,0 +1,91 @@
+﻿
+@{
+    ViewBag.Title = "UserList";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+@model IEnumerable<FlyBooking_DoAn.Models.NguoiDung>
+
+@{
+    ViewBag.Title = "Danh sách người dùng";
+}
+
+
+@if (TempData["DeleteUserError"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["DeleteUserError"]
+    </div>
+}
+
+@if (TempData["DeleteUserSuccess"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["DeleteUserSuccess"]
+    </div>
+}
+
+
+
+
+<div class="card">
+    <div class="card-body">
+        <h3 class="card-title">Danh sách người dùng</h3>
+
+        <hr />
+
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã ND</th>
+                    <th>Họ tên</th>
+                    <th>Giới tính</th>
+                    <th>Ngày sinh</th>
+                    <th>Email</th>
+                    <th>Số điện thoại</th>
+                    <th>Địa chỉ</th>
+                    <th>Tên đăng nhập</th>
+                    <th>Quyền</th>
+                    <th style="width:130px;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.MaND</td>
+                        <td>@item.HoTen</td>
+                        <td>@item.GioiTinh</td>
+                        <td>
+                            @(item.NgaySinh.HasValue
+                                ? item.NgaySinh.Value.ToString("dd/MM/yyyy")
+                                : "")
+                        </td>
+                        <td>@item.Email</td>
+                        <td>@item.SoDienThoai</td>
+                        <td>@item.DiaChi</td>
+                        <td>@item.TenDangNhap</td>
+                        <td>
+                            @(item.IsAdmin == true ? "Admin" : "User")
+                        </td>
+                        <td>
+                            <button class="btn btn-warning btn-sm me-1"
+                                    onclick="window.location.href='/Admin/EditUser/@item.MaND'">
+                                Sửa
+                            </button>
+
+                            <button class="btn btn-danger btn-sm"
+                                    onclick="if(confirm('Bạn có chắc muốn xóa người dùng này?'))
+                     window.location.href='/Admin/DeleteUser/@item.MaND'">
+                                Xóa
+                            </button>
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

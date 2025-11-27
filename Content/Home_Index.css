@@ -1,0 +1,58 @@
+﻿
+.home-index {
+    font-family: Arial, sans-serif;
+    color: #222;
+    line-height: 1.6;
+}
+
+.section-title {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border-left: 5px solid #007bff;
+    padding-left: 10px;
+}
+
+.custom-list {
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+    .custom-list li {
+        margin-bottom: 8px;
+    }
+
+.map-box, .banks-box {
+    margin-top: 20px;
+}
+
+.map-image, .bank-image {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .home-index .col-md-6 {
+        margin-bottom: 30px;
+    }
+}
+
+.booking-flight {
+    border: 1px solid #ddd;
+    background-color: #fff;
+}
+
+    .booking-flight .form-label {
+        font-size: 0.9rem;
+    }
+
+    .booking-flight .btn {
+        height: 100%;
+        font-size: 0.9rem;
+    }

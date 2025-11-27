@@ -1,0 +1,86 @@
+﻿@model List<FlyBooking_DoAn.Models.RevenueDetailVM>
+@{
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    ViewBag.Title = "Thống kê doanh thu";
+}
+
+<h2 class="mb-3">Thống kê doanh thu</h2>
+
+<div class="card shadow-sm p-3 mb-4">
+    <canvas id="revenueChart" width="400" height="150"></canvas>
+</div>
+
+<div class="col-md-12">
+    @Html.Action("LoadRevenueDetail", "Admin")
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // 1. Chuẩn bị dữ liệu mảng cho JS
+    var labels = [];
+    var data = [];
+
+    @if (Model != null && Model.Count > 0)
+    {
+        foreach (var item in Model)
+        {
+            // Sử dụng thẻ <text> để viết JS trong vòng lặp Razor an toàn
+            <text>
+                labels.push('@Html.Raw(item.ThangNam)');
+                data.push(@item.TongDoanhThu);
+            </text>
+        }
+    }
+
+    // 2. Vẽ biểu đồ
+    var ctx = document.getElementById('revenueChart').getContext('2d');
+    var chart = new Chart(ctx, {
+        type: 'bar', // Loại biểu đồ: bar (cột), line (đường)
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: data,
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+
+                    suggestedMax: 5000000000,
+
+                    ticks: {
+
+                        callback: function (value, index, values) {
+
+                            return value.toLocaleString('vi-VN') + ' đ';
+                        }
+                    }
+                }
+            },
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            let label = context.dataset.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            if (context.parsed.y !== null) {
+                                label += context.parsed.y.toLocaleString('vi-VN') + ' đ';
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>

@@ -1,0 +1,136 @@
+﻿@{
+    Layout = null; // Layout dành riêng cho Admin
+    var title = ViewBag.Title ?? "Admin Dashboard";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@title - Admin</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f2f6;
+        }
+
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .admin-sidebar {
+            width: 260px;
+            background-color: #2f3542;
+            color: #f1f2f6;
+            padding: 25px 15px;
+        }
+
+            .admin-sidebar .logo {
+                font-size: 22px;
+                font-weight: bold;
+                margin-bottom: 25px;
+                text-align: center;
+            }
+
+        .admin-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-nav li {
+            margin-bottom: 12px;
+        }
+
+        .admin-nav a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 4px;
+            color: #f1f2f6;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+            .admin-nav a:hover {
+                background-color: #57606f;
+            }
+
+        /* MAIN */
+        .admin-main {
+            flex: 1;
+            padding: 20px 30px;
+        }
+
+        .admin-header {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .admin-header h2 {
+                margin: 0;
+                color: #2c3e50;
+                font-size: 26px;
+            }
+
+            .admin-header .admin-user {
+                font-size: 14px;
+                color: #444;
+            }
+
+        .admin-content {
+            background-color: #ffffff;
+            border-radius: 6px;
+            padding: 20px 25px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-wrapper">
+
+        <!-- SIDEBAR -->
+        <div class="admin-sidebar">
+            <div class="logo">FlyBooking Admin</div>
+
+            <nav class="admin-nav">
+                <ul>
+                    <li>@Html.ActionLink("Dashboard", "Dashboard", "Admin")</li>
+                    <li>@Html.ActionLink("Danh sách người dùng", "UserList", "Admin")</li>
+                    <li>@Html.ActionLink("Thống kê doanh thu", "Revenue", "Admin")</li>
+                    <li>@Html.ActionLink("Quản lý chuyến bay", "FlightList", "Admin")</li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Quản lý Đơn đặt vé", "OrderList", "Admin", null, new { @class = "sidebar-link" })
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- MAIN -->
+        <div class="admin-main">
+            <div class="admin-header">
+                <h2>@title</h2>
+                <div class="admin-user">Admin Dashboard</div>
+            </div>
+
+            <div class="admin-content">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

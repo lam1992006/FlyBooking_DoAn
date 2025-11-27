@@ -1,0 +1,231 @@
+﻿@using Resources
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - FlyBooking</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link href="~/Content/Layout_Header.css" rel="stylesheet" />
+    <link href="~/Content/Layout_Footer.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="vna-header">
+        <div class="container d-flex justify-content-between align-items-center">
+            <!-- Logo -->
+            <div class="vna-logo">
+                <a href="@Url.Action("Index", "Home")">
+                    <img src="~/Content/images/Home_Logo.png" alt="@Messages.LogoAlt" />
+                </a>
+            </div>
+
+            <!-- Navbar -->
+            <ul class="nav vna-nav">
+                <!-- Mục 1: Kế hoạch chuyến bay -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">@Messages.Plan</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="@Url.Action("Index", "Home")">@Messages.FindFlight</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("FlightSchedule", "Flight")">@Messages.FlightSchedule</a></li>
+                    </ul>
+                </li>
+
+                <!-- Mục 2: Thông tin chuyến đi -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">@Messages.TripInfo</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="@Url.Action("TicketLookup", "Booking")">@Messages.TicketLookup</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("CheckinGuide", "Booking")">@Messages.CheckinGuide</a></li>
+                    </ul>
+                </li>
+
+                <!-- Mục 4: Hồ sơ cá nhân -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">@Messages.Profile</a>
+                    <ul class="dropdown-menu">
+
+                        @if (Session["IsAdmin"] != null && (bool)Session["IsAdmin"] == true)
+                        {
+                            <li>
+                                <a class="dropdown-item fw-bold text-danger" href="@Url.Action("Dashboard", "Admin")">
+                                    <i class="fa-solid fa-gauge"></i> Admin Dashboard
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                        }
+                        <li><a class="dropdown-item" href="@Url.Action("ViewInfo", "Login")">@Messages.ViewInfo</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("ViewHistory", "Login")">@Messages.ViewHistory</a></li>
+                    </ul>
+                </li>
+
+                <!-- Mục 5: Đăng nhập / Đăng xuất -->
+                @if (Session["TenDangNhap"] == null)
+                {
+                    <li class="nav-item d-flex align-items-center">
+                        <a class="nav-link" href="@Url.Action("Login", "Login")">@Messages.Signin</a>
+                        <a class="nav-link ms-2" href="@Url.Action("Register", "Login")">@Messages.Signup</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            @Messages.Hello @Session["TenDangNhap"]
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("ViewInfo", "Login")">@Messages.PersonalInfoMenu</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Logout", "Login")">@Messages.Logout</a></li>
+                        </ul>
+                    </li>
+                }
+
+                <!-- Nút thông báo -->
+                <li class="nav-item">
+                    <a class="nav-link notification-btn" href="javascript:void(0)">
+                        <i class="fa fa-bell"></i> @Messages.Notification
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Ngôn ngữ -->
+            <div class="vna-lang dropdown">
+                <a class="dropdown-toggle text-dark text-decoration-none" href="#" data-bs-toggle="dropdown">
+                    <i class="fa-solid fa-globe"></i> @Messages.Language
+                </a>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a class="dropdown-item" href="@Url.Action("Change", "Language", new { lang = "en", returnUrl = Request.RawUrl })">
+                            <img src="https://flagcdn.com/w20/gb.png" alt="@Messages.FlagAltEN" /> @Messages.LanguageEnglish
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="@Url.Action("Change", "Language", new { lang = "vi", returnUrl = Request.RawUrl })">
+                            <img src="https://flagcdn.com/w20/vn.png" alt="@Messages.FlagAltVI" /> @Messages.LanguageVietnamese
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Offcanvas Thông báo -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="notificationPanel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">@Messages.NotificationTitle</h5>
+            <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            @Html.Action("UserNotifications", "Notification")
+        </div>
+    </div>
+
+    <main class="container mt-4">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-area">
+
+        <!-- Phần liên kết -->
+        <div class="footer-container">
+            <div class="footer-column">
+                <h5>FlyBooking</h5>
+                <ul>
+                    <li><a href="#">@Messages.AboutUs</a></li>
+                    <li><a href="#">@Messages.Partners</a></li>
+                    <li><a href="#">@Messages.Careers</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h5>@Messages.Support</h5>
+                <ul>
+                    <li><a href="#">@Messages.HelpCenter</a></li>
+                    <li><a href="#">@Messages.CustomerPolicy</a></li>
+                    <li><a href="#">@Messages.Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h5>@Messages.Information</h5>
+                <ul>
+                    <li><a href="#">@Messages.Terms</a></li>
+                    <li><a href="#">@Messages.Privacy</a></li>
+                    <li><a href="#">@Messages.TravelGuide</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h5>@Messages.Connect</h5>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phần hotline + logo -->
+        <div class="footer-hotline">
+            <div class="footer-hotline-container container">
+                <!-- Cột trái -->
+                <div class="footer-hotline-left">
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">@Messages.Agency</a> | <a href="#">@Messages.SiteMap</a>
+                    </div>
+                </div>
+
+                <!-- Cột giữa -->
+                <div class="footer-hotline-center text-center">
+                    <p><i class="fa-solid fa-phone"></i> @Messages.CustomerSupport (24/7): <strong>1900 0000</strong></p>
+                    <p><i class="fa-solid fa-envelope"></i> Email: <a href="mailto:vietnamflybooking@gmail.vn">vietnamflybooking@gmai.vn</a></p>
+                </div>
+
+                <!-- Cột phải -->
+                <div class="footer-hotline-right">
+                    <img src="~/Content/images/logo_flybooking.png" alt="FlyBooking" />
+                    <img src="~/Content/images/logo_pacific.png" alt="Pacific Airlines" />
+                    <img src="~/Content/images/logo_vasco.png" alt="VASCO" />
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 FlyBooking - @Messages.FooterText</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Check login + mở panel -->
+    <script>
+        document.querySelector(".notification-btn").addEventListener("click", function () {
+            var isLoggedIn = '@(Session["TenDangNhap"] != null ? "true" : "false")';
+
+            if (isLoggedIn === "false") {
+                window.location.href = "/Login/Login";
+                return;
+            }
+
+            var panel = new bootstrap.Offcanvas(document.getElementById("notificationPanel"));
+            panel.show();
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

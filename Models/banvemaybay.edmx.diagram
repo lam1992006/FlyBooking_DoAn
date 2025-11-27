@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2118e363313e4c8a88be269d14eb2543" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="banvemaybayModel.ChuyenBay" Width="1.5" PointX="3" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="banvemaybayModel.DonDatVe" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="banvemaybayModel.GheMayBay" Width="1.5" PointX="5.25" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="banvemaybayModel.HangHangKhong" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="banvemaybayModel.NguoiDung" Width="1.5" PointX="0.75" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="banvemaybayModel.SanBay" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="banvemaybayModel.ThanhToan" Width="1.5" PointX="5.25" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="banvemaybayModel.VeMayBay" Width="1.5" PointX="8.25" PointY="3.5" IsExpanded="true" />
+        <AssociationConnector Association="banvemaybayModel.FK__GheMayBay__MaChu__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="banvemaybayModel.FK__VeMayBay__MaChuy__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="banvemaybayModel.FK_ChuyenBay_MaHang" ManuallyRouted="false" />
+        <AssociationConnector Association="banvemaybayModel.FK_ChuyenBay_SanBayDen" ManuallyRouted="false" />
+        <AssociationConnector Association="banvemaybayModel.FK_ChuyenBay_SanBayDi" ManuallyRouted="false" />
+        <AssociationConnector Association="banvemaybayModel.FK__DonDatVe__MaND__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="banvemaybayModel.FK_ThanhToan_DonDatVe" ManuallyRouted="false" />
+        <AssociationConnector Association="banvemaybayModel.FK_VeMayBay_DonDatVe" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

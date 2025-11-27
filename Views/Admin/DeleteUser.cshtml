@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewBag.Title = "Xóa người dùng";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+@model FlyBooking_DoAn.Models.NguoiDung
+
+
+<div class="card mt-3">
+    <div class="card-header bg-danger text-white">
+        <h4>Xóa người dùng</h4>
+    </div>
+
+    <div class="card-body">
+        <p>Bạn có chắc chắn muốn xóa user sau không?</p>
+
+        <dl class="row">
+            <dt class="col-sm-3">Mã người dùng</dt>
+            <dd class="col-sm-9">@Model.MaND</dd>
+
+            <dt class="col-sm-3">Họ tên</dt>
+            <dd class="col-sm-9">@Model.HoTen</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">Số điện thoại</dt>
+            <dd class="col-sm-9">@Model.SoDienThoai</dd>
+
+            <dt class="col-sm-3">Tên đăng nhập</dt>
+            <dd class="col-sm-9">@Model.TenDangNhap</dd>
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.HiddenFor(m => m.MaND)
+
+            <button type="submit" class="btn btn-danger">Xóa</button>
+            <a href="@Url.Action("UserList", "Admin")" class="btn btn-secondary">Hủy</a>
+        }
+    </div>
+</div>
+

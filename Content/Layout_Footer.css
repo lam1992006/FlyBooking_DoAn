@@ -1,0 +1,190 @@
+﻿/* ================================
+   FOOTER CHÍNH
+================================ */
+.footer-area {
+    background-color: #0B678D; /* Xanh đặc trưng */
+    color: #fff;
+    padding: 40px 0 10px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Bố cục 4 cột trên */
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-column {
+    width: 220px;
+    margin-bottom: 20px;
+}
+
+    .footer-column h5 {
+        font-size: 18px;
+        margin-bottom: 12px;
+        color: #ffcc00;
+    }
+
+    .footer-column ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .footer-column ul li {
+            margin: 6px 0;
+        }
+
+            .footer-column ul li a {
+                color: #ffffffcc;
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+
+                .footer-column ul li a:hover {
+                    color: #fff;
+                }
+
+/* Icon mạng xã hội */
+.social-icons a {
+    color: #ffffffcc;
+    margin-right: 10px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+    .social-icons a:hover {
+        color: #ffcc00;
+    }
+
+/* Dòng cuối cùng của footer */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #ffffff44;
+    font-size: 14px;
+}
+
+/* ================================
+   PHẦN HOTLINE + LOGO
+================================ */
+.footer-hotline {
+    background-color: #0B678D; /* xanh đậm kiểu Vietnam Airlines */
+    color: white;
+    padding: 25px 0;
+    font-size: 14px;
+}
+
+.footer-hotline-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* --- Cột trái --- */
+.footer-hotline-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+    .footer-hotline-left .social-icons a {
+        color: white;
+        margin-right: 10px;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+        .footer-hotline-left .social-icons a:hover {
+            color: #ffd700;
+        }
+
+    .footer-hotline-left .footer-links a {
+        color: white;
+        text-decoration: none;
+        margin-right: 8px;
+    }
+
+        .footer-hotline-left .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+/* --- Cột giữa --- */
+.footer-hotline-center {
+    flex: 1;
+    text-align: center; /* canh giữa hotline + email */
+}
+
+    .footer-hotline-center i {
+        color: #ffd700;
+        margin-right: 6px;
+    }
+
+    .footer-hotline-center a {
+        color: #ffd700;
+        text-decoration: none;
+    }
+
+        .footer-hotline-center a:hover {
+            text-decoration: underline;
+        }
+
+/* --- Cột phải --- */
+.footer-hotline-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .footer-hotline-right img {
+        height: 35px;
+        background-color: white;
+        border-radius: 4px;
+        padding: 4px;
+    }
+
+/* ================================
+   RESPONSIVE (MOBILE)
+================================ */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-hotline-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-hotline-left,
+    .footer-hotline-right {
+        align-items: center;
+    }
+}
+
+/* ================================
+   GIỮ FOOTER Ở CUỐI TRANG
+================================ */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    margin: 0; /* tránh lỗi khoảng trắng trên/dưới */
+}
+
+main {
+    flex: 1;
+}

@@ -1,0 +1,42 @@
+﻿@model FlyBooking_DoAn.Models.ThongKeVM
+
+<div class="row thongke-nhanh">
+
+    @* Nếu model null hoặc không có dữ liệu *@
+    @if (Model == null)
+    {
+        <div class="alert alert-info mt-3 w-100">
+            Không có dữ liệu thống kê.
+        </div>
+    }
+    else
+    {
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card shadow-sm p-3" style="border-left: 5px solid #1e90ff;">
+                <h5 style="color:#1e90ff;">👤 Người dùng</h5>
+                <h3>@Model.TongNguoiDung</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card shadow-sm p-3" style="border-left: 5px solid #2ed573;">
+                <h5 style="color:#2ed573;">✈️ Chuyến bay</h5>
+                <h3>@Model.TongChuyenBay</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card shadow-sm p-3" style="border-left: 5px solid #ffa502;">
+                <h5 style="color:#ffa502;">🎟️ Vé hôm nay</h5>
+                <h3>@Model.VeHomNay</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card shadow-sm p-3" style="border-left: 5px solid #ff4757;">
+                <h5 style="color:#ff4757;">💰 Doanh thu hôm nay</h5>
+                <h3>@Model.DoanhThuHomNay.ToString("N0") đ</h3>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,609 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="banvemaybayModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ChuyenBay">
+          <Key>
+            <PropertyRef Name="MaChuyenBay" />
+          </Key>
+          <Property Name="MaChuyenBay" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="MaHang" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="SanBayDi" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="SanBayDen" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="GioKhoiHanh" Type="datetime" Nullable="false" />
+          <Property Name="GioDen" Type="datetime" Nullable="false" />
+          <Property Name="ThoiGianBay" Type="int" />
+          <Property Name="GiaVeCoBan" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TinhTrang" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="DonDatVe">
+          <Key>
+            <PropertyRef Name="MaDon" />
+          </Key>
+          <Property Name="MaDon" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="MaND" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="NgayDat" Type="datetime" />
+          <Property Name="TongTien" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="GheMayBay">
+          <Key>
+            <PropertyRef Name="MaGhe" />
+          </Key>
+          <Property Name="MaGhe" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="MaChuyenBay" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="SoGhe" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="HangGhe" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="TinhTrang" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="HangHangKhong">
+          <Key>
+            <PropertyRef Name="MaHang" />
+          </Key>
+          <Property Name="MaHang" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="TenHang" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="QuocGia" Type="nvarchar" MaxLength="50" />
+          <Property Name="MoTa" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="NguoiDung">
+          <Key>
+            <PropertyRef Name="MaND" />
+          </Key>
+          <Property Name="MaND" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="100" />
+          <Property Name="GioiTinh" Type="nvarchar" MaxLength="10" />
+          <Property Name="NgaySinh" Type="date" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="SoDienThoai" Type="nvarchar" MaxLength="20" />
+          <Property Name="DiaChi" Type="nvarchar" MaxLength="255" />
+          <Property Name="TenDangNhap" Type="nvarchar" MaxLength="50" />
+          <Property Name="MatKhau" Type="nvarchar" MaxLength="100" />
+          <Property Name="IsAdmin" Type="bit" />
+        </EntityType>
+        <EntityType Name="SanBay">
+          <Key>
+            <PropertyRef Name="MaSanBay" />
+          </Key>
+          <Property Name="MaSanBay" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="TenSanBay" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ThanhPho" Type="nvarchar" MaxLength="100" />
+          <Property Name="QuocGia" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ThanhToan">
+          <Key>
+            <PropertyRef Name="MaThanhToan" />
+          </Key>
+          <Property Name="MaThanhToan" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="MaDon" Type="nvarchar" MaxLength="20" />
+          <Property Name="PhuongThuc" Type="nvarchar" MaxLength="50" />
+          <Property Name="NgayThanhToan" Type="datetime" />
+          <Property Name="SoTien" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="VeMayBay">
+          <Key>
+            <PropertyRef Name="MaVe" />
+          </Key>
+          <Property Name="MaVe" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="MaChuyenBay" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="MaGhe" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="GiaBan" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TinhTrang" Type="nvarchar" MaxLength="50" />
+          <Property Name="MaDon" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__DonDatVe__MaND__4F7CD00D">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1" />
+          <End Role="DonDatVe" Type="Self.DonDatVe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="MaND" />
+            </Principal>
+            <Dependent Role="DonDatVe">
+              <PropertyRef Name="MaND" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__GheMayBay__MaChu__4222D4EF">
+          <End Role="ChuyenBay" Type="Self.ChuyenBay" Multiplicity="1" />
+          <End Role="GheMayBay" Type="Self.GheMayBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChuyenBay">
+              <PropertyRef Name="MaChuyenBay" />
+            </Principal>
+            <Dependent Role="GheMayBay">
+              <PropertyRef Name="MaChuyenBay" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VeMayBay__MaChuy__45F365D3">
+          <End Role="ChuyenBay" Type="Self.ChuyenBay" Multiplicity="1" />
+          <End Role="VeMayBay" Type="Self.VeMayBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChuyenBay">
+              <PropertyRef Name="MaChuyenBay" />
+            </Principal>
+            <Dependent Role="VeMayBay">
+              <PropertyRef Name="MaChuyenBay" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChuyenBay_MaHang">
+          <End Role="HangHangKhong" Type="Self.HangHangKhong" Multiplicity="1" />
+          <End Role="ChuyenBay" Type="Self.ChuyenBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HangHangKhong">
+              <PropertyRef Name="MaHang" />
+            </Principal>
+            <Dependent Role="ChuyenBay">
+              <PropertyRef Name="MaHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChuyenBay_SanBayDen">
+          <End Role="SanBay" Type="Self.SanBay" Multiplicity="1" />
+          <End Role="ChuyenBay" Type="Self.ChuyenBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanBay">
+              <PropertyRef Name="MaSanBay" />
+            </Principal>
+            <Dependent Role="ChuyenBay">
+              <PropertyRef Name="SanBayDen" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChuyenBay_SanBayDi">
+          <End Role="SanBay" Type="Self.SanBay" Multiplicity="1" />
+          <End Role="ChuyenBay" Type="Self.ChuyenBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanBay">
+              <PropertyRef Name="MaSanBay" />
+            </Principal>
+            <Dependent Role="ChuyenBay">
+              <PropertyRef Name="SanBayDi" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ThanhToan_DonDatVe">
+          <End Role="DonDatVe" Type="Self.DonDatVe" Multiplicity="0..1" />
+          <End Role="ThanhToan" Type="Self.ThanhToan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DonDatVe">
+              <PropertyRef Name="MaDon" />
+            </Principal>
+            <Dependent Role="ThanhToan">
+              <PropertyRef Name="MaDon" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VeMayBay_DonDatVe">
+          <End Role="DonDatVe" Type="Self.DonDatVe" Multiplicity="1" />
+          <End Role="VeMayBay" Type="Self.VeMayBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DonDatVe">
+              <PropertyRef Name="MaDon" />
+            </Principal>
+            <Dependent Role="VeMayBay">
+              <PropertyRef Name="MaDon" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="banvemaybayModelStoreContainer">
+          <EntitySet Name="ChuyenBay" EntityType="Self.ChuyenBay" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DonDatVe" EntityType="Self.DonDatVe" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GheMayBay" EntityType="Self.GheMayBay" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HangHangKhong" EntityType="Self.HangHangKhong" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NguoiDung" EntityType="Self.NguoiDung" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SanBay" EntityType="Self.SanBay" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ThanhToan" EntityType="Self.ThanhToan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VeMayBay" EntityType="Self.VeMayBay" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__DonDatVe__MaND__4F7CD00D" Association="Self.FK__DonDatVe__MaND__4F7CD00D">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="DonDatVe" EntitySet="DonDatVe" />
+          </AssociationSet>
+          <AssociationSet Name="FK__GheMayBay__MaChu__4222D4EF" Association="Self.FK__GheMayBay__MaChu__4222D4EF">
+            <End Role="ChuyenBay" EntitySet="ChuyenBay" />
+            <End Role="GheMayBay" EntitySet="GheMayBay" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VeMayBay__MaChuy__45F365D3" Association="Self.FK__VeMayBay__MaChuy__45F365D3">
+            <End Role="ChuyenBay" EntitySet="ChuyenBay" />
+            <End Role="VeMayBay" EntitySet="VeMayBay" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChuyenBay_MaHang" Association="Self.FK_ChuyenBay_MaHang">
+            <End Role="HangHangKhong" EntitySet="HangHangKhong" />
+            <End Role="ChuyenBay" EntitySet="ChuyenBay" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChuyenBay_SanBayDen" Association="Self.FK_ChuyenBay_SanBayDen">
+            <End Role="SanBay" EntitySet="SanBay" />
+            <End Role="ChuyenBay" EntitySet="ChuyenBay" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChuyenBay_SanBayDi" Association="Self.FK_ChuyenBay_SanBayDi">
+            <End Role="SanBay" EntitySet="SanBay" />
+            <End Role="ChuyenBay" EntitySet="ChuyenBay" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ThanhToan_DonDatVe" Association="Self.FK_ThanhToan_DonDatVe">
+            <End Role="DonDatVe" EntitySet="DonDatVe" />
+            <End Role="ThanhToan" EntitySet="ThanhToan" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VeMayBay_DonDatVe" Association="Self.FK_VeMayBay_DonDatVe">
+            <End Role="DonDatVe" EntitySet="DonDatVe" />
+            <End Role="VeMayBay" EntitySet="VeMayBay" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="banvemaybayModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ChuyenBay">
+          <Key>
+            <PropertyRef Name="MaChuyenBay" />
+          </Key>
+          <Property Name="MaChuyenBay" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="MaHang" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SanBayDi" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SanBayDen" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="GioKhoiHanh" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="GioDen" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ThoiGianBay" Type="Int32" />
+          <Property Name="GiaVeCoBan" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TinhTrang" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="GheMayBays" Relationship="Self.FK__GheMayBay__MaChu__4222D4EF" FromRole="ChuyenBay" ToRole="GheMayBay" />
+          <NavigationProperty Name="VeMayBays" Relationship="Self.FK__VeMayBay__MaChuy__45F365D3" FromRole="ChuyenBay" ToRole="VeMayBay" />
+          <NavigationProperty Name="HangHangKhong" Relationship="Self.FK_ChuyenBay_MaHang" FromRole="ChuyenBay" ToRole="HangHangKhong" />
+          <NavigationProperty Name="SanBay" Relationship="Self.FK_ChuyenBay_SanBayDen" FromRole="ChuyenBay" ToRole="SanBay" />
+          <NavigationProperty Name="SanBay1" Relationship="Self.FK_ChuyenBay_SanBayDi" FromRole="ChuyenBay" ToRole="SanBay" />
+        </EntityType>
+        <EntityType Name="DonDatVe">
+          <Key>
+            <PropertyRef Name="MaDon" />
+          </Key>
+          <Property Name="MaDon" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MaND" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="NgayDat" Type="DateTime" Precision="3" />
+          <Property Name="TongTien" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="NguoiDung" Relationship="Self.FK__DonDatVe__MaND__4F7CD00D" FromRole="DonDatVe" ToRole="NguoiDung" />
+          <NavigationProperty Name="ThanhToans" Relationship="Self.FK_ThanhToan_DonDatVe" FromRole="DonDatVe" ToRole="ThanhToan" />
+          <NavigationProperty Name="VeMayBays" Relationship="Self.FK_VeMayBay_DonDatVe" FromRole="DonDatVe" ToRole="VeMayBay" />
+        </EntityType>
+        <EntityType Name="GheMayBay">
+          <Key>
+            <PropertyRef Name="MaGhe" />
+          </Key>
+          <Property Name="MaGhe" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MaChuyenBay" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="SoGhe" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="HangGhe" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TinhTrang" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ChuyenBay" Relationship="Self.FK__GheMayBay__MaChu__4222D4EF" FromRole="GheMayBay" ToRole="ChuyenBay" />
+        </EntityType>
+        <EntityType Name="HangHangKhong">
+          <Key>
+            <PropertyRef Name="MaHang" />
+          </Key>
+          <Property Name="MaHang" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TenHang" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="QuocGia" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MoTa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ChuyenBays" Relationship="Self.FK_ChuyenBay_MaHang" FromRole="HangHangKhong" ToRole="ChuyenBay" />
+        </EntityType>
+        <EntityType Name="NguoiDung">
+          <Key>
+            <PropertyRef Name="MaND" />
+          </Key>
+          <Property Name="MaND" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="GioiTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SoDienThoai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DiaChi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="TenDangNhap" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MatKhau" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsAdmin" Type="Boolean" />
+          <NavigationProperty Name="DonDatVes" Relationship="Self.FK__DonDatVe__MaND__4F7CD00D" FromRole="NguoiDung" ToRole="DonDatVe" />
+        </EntityType>
+        <EntityType Name="SanBay">
+          <Key>
+            <PropertyRef Name="MaSanBay" />
+          </Key>
+          <Property Name="MaSanBay" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TenSanBay" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ThanhPho" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="QuocGia" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ChuyenBays" Relationship="Self.FK_ChuyenBay_SanBayDen" FromRole="SanBay" ToRole="ChuyenBay" />
+          <NavigationProperty Name="ChuyenBays1" Relationship="Self.FK_ChuyenBay_SanBayDi" FromRole="SanBay" ToRole="ChuyenBay" />
+        </EntityType>
+        <EntityType Name="ThanhToan">
+          <Key>
+            <PropertyRef Name="MaThanhToan" />
+          </Key>
+          <Property Name="MaThanhToan" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MaDon" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PhuongThuc" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NgayThanhToan" Type="DateTime" Precision="3" />
+          <Property Name="SoTien" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DonDatVe" Relationship="Self.FK_ThanhToan_DonDatVe" FromRole="ThanhToan" ToRole="DonDatVe" />
+        </EntityType>
+        <EntityType Name="VeMayBay">
+          <Key>
+            <PropertyRef Name="MaVe" />
+          </Key>
+          <Property Name="MaVe" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MaChuyenBay" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="MaGhe" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="GiaBan" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TinhTrang" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MaDon" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="ChuyenBay" Relationship="Self.FK__VeMayBay__MaChuy__45F365D3" FromRole="VeMayBay" ToRole="ChuyenBay" />
+          <NavigationProperty Name="DonDatVe" Relationship="Self.FK_VeMayBay_DonDatVe" FromRole="VeMayBay" ToRole="DonDatVe" />
+        </EntityType>
+        <Association Name="FK__GheMayBay__MaChu__4222D4EF">
+          <End Role="ChuyenBay" Type="Self.ChuyenBay" Multiplicity="1" />
+          <End Role="GheMayBay" Type="Self.GheMayBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChuyenBay">
+              <PropertyRef Name="MaChuyenBay" />
+            </Principal>
+            <Dependent Role="GheMayBay">
+              <PropertyRef Name="MaChuyenBay" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VeMayBay__MaChuy__45F365D3">
+          <End Role="ChuyenBay" Type="Self.ChuyenBay" Multiplicity="1" />
+          <End Role="VeMayBay" Type="Self.VeMayBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChuyenBay">
+              <PropertyRef Name="MaChuyenBay" />
+            </Principal>
+            <Dependent Role="VeMayBay">
+              <PropertyRef Name="MaChuyenBay" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChuyenBay_MaHang">
+          <End Role="HangHangKhong" Type="Self.HangHangKhong" Multiplicity="1" />
+          <End Role="ChuyenBay" Type="Self.ChuyenBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HangHangKhong">
+              <PropertyRef Name="MaHang" />
+            </Principal>
+            <Dependent Role="ChuyenBay">
+              <PropertyRef Name="MaHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChuyenBay_SanBayDen">
+          <End Role="SanBay" Type="Self.SanBay" Multiplicity="1" />
+          <End Role="ChuyenBay" Type="Self.ChuyenBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanBay">
+              <PropertyRef Name="MaSanBay" />
+            </Principal>
+            <Dependent Role="ChuyenBay">
+              <PropertyRef Name="SanBayDen" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChuyenBay_SanBayDi">
+          <End Role="SanBay" Type="Self.SanBay" Multiplicity="1" />
+          <End Role="ChuyenBay" Type="Self.ChuyenBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanBay">
+              <PropertyRef Name="MaSanBay" />
+            </Principal>
+            <Dependent Role="ChuyenBay">
+              <PropertyRef Name="SanBayDi" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DonDatVe__MaND__4F7CD00D">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1" />
+          <End Role="DonDatVe" Type="Self.DonDatVe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="MaND" />
+            </Principal>
+            <Dependent Role="DonDatVe">
+              <PropertyRef Name="MaND" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ThanhToan_DonDatVe">
+          <End Role="DonDatVe" Type="Self.DonDatVe" Multiplicity="0..1" />
+          <End Role="ThanhToan" Type="Self.ThanhToan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DonDatVe">
+              <PropertyRef Name="MaDon" />
+            </Principal>
+            <Dependent Role="ThanhToan">
+              <PropertyRef Name="MaDon" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VeMayBay_DonDatVe">
+          <End Role="DonDatVe" Type="Self.DonDatVe" Multiplicity="1" />
+          <End Role="VeMayBay" Type="Self.VeMayBay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DonDatVe">
+              <PropertyRef Name="MaDon" />
+            </Principal>
+            <Dependent Role="VeMayBay">
+              <PropertyRef Name="MaDon" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="banvemaybayEntities4" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ChuyenBays" EntityType="Self.ChuyenBay" />
+          <EntitySet Name="DonDatVes" EntityType="Self.DonDatVe" />
+          <EntitySet Name="GheMayBays" EntityType="Self.GheMayBay" />
+          <EntitySet Name="HangHangKhongs" EntityType="Self.HangHangKhong" />
+          <EntitySet Name="NguoiDungs" EntityType="Self.NguoiDung" />
+          <EntitySet Name="SanBays" EntityType="Self.SanBay" />
+          <EntitySet Name="ThanhToans" EntityType="Self.ThanhToan" />
+          <EntitySet Name="VeMayBays" EntityType="Self.VeMayBay" />
+          <AssociationSet Name="FK__GheMayBay__MaChu__4222D4EF" Association="Self.FK__GheMayBay__MaChu__4222D4EF">
+            <End Role="ChuyenBay" EntitySet="ChuyenBays" />
+            <End Role="GheMayBay" EntitySet="GheMayBays" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VeMayBay__MaChuy__45F365D3" Association="Self.FK__VeMayBay__MaChuy__45F365D3">
+            <End Role="ChuyenBay" EntitySet="ChuyenBays" />
+            <End Role="VeMayBay" EntitySet="VeMayBays" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChuyenBay_MaHang" Association="Self.FK_ChuyenBay_MaHang">
+            <End Role="HangHangKhong" EntitySet="HangHangKhongs" />
+            <End Role="ChuyenBay" EntitySet="ChuyenBays" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChuyenBay_SanBayDen" Association="Self.FK_ChuyenBay_SanBayDen">
+            <End Role="SanBay" EntitySet="SanBays" />
+            <End Role="ChuyenBay" EntitySet="ChuyenBays" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChuyenBay_SanBayDi" Association="Self.FK_ChuyenBay_SanBayDi">
+            <End Role="SanBay" EntitySet="SanBays" />
+            <End Role="ChuyenBay" EntitySet="ChuyenBays" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DonDatVe__MaND__4F7CD00D" Association="Self.FK__DonDatVe__MaND__4F7CD00D">
+            <End Role="NguoiDung" EntitySet="NguoiDungs" />
+            <End Role="DonDatVe" EntitySet="DonDatVes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ThanhToan_DonDatVe" Association="Self.FK_ThanhToan_DonDatVe">
+            <End Role="DonDatVe" EntitySet="DonDatVes" />
+            <End Role="ThanhToan" EntitySet="ThanhToans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VeMayBay_DonDatVe" Association="Self.FK_VeMayBay_DonDatVe">
+            <End Role="DonDatVe" EntitySet="DonDatVes" />
+            <End Role="VeMayBay" EntitySet="VeMayBays" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="banvemaybayModelStoreContainer" CdmEntityContainer="banvemaybayEntities4">
+          <EntitySetMapping Name="ChuyenBays">
+            <EntityTypeMapping TypeName="banvemaybayModel.ChuyenBay">
+              <MappingFragment StoreEntitySet="ChuyenBay">
+                <ScalarProperty Name="MaChuyenBay" ColumnName="MaChuyenBay" />
+                <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+                <ScalarProperty Name="SanBayDi" ColumnName="SanBayDi" />
+                <ScalarProperty Name="SanBayDen" ColumnName="SanBayDen" />
+                <ScalarProperty Name="GioKhoiHanh" ColumnName="GioKhoiHanh" />
+                <ScalarProperty Name="GioDen" ColumnName="GioDen" />
+                <ScalarProperty Name="ThoiGianBay" ColumnName="ThoiGianBay" />
+                <ScalarProperty Name="GiaVeCoBan" ColumnName="GiaVeCoBan" />
+                <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DonDatVes">
+            <EntityTypeMapping TypeName="banvemaybayModel.DonDatVe">
+              <MappingFragment StoreEntitySet="DonDatVe">
+                <ScalarProperty Name="MaDon" ColumnName="MaDon" />
+                <ScalarProperty Name="MaND" ColumnName="MaND" />
+                <ScalarProperty Name="NgayDat" ColumnName="NgayDat" />
+                <ScalarProperty Name="TongTien" ColumnName="TongTien" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GheMayBays">
+            <EntityTypeMapping TypeName="banvemaybayModel.GheMayBay">
+              <MappingFragment StoreEntitySet="GheMayBay">
+                <ScalarProperty Name="MaGhe" ColumnName="MaGhe" />
+                <ScalarProperty Name="MaChuyenBay" ColumnName="MaChuyenBay" />
+                <ScalarProperty Name="SoGhe" ColumnName="SoGhe" />
+                <ScalarProperty Name="HangGhe" ColumnName="HangGhe" />
+                <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HangHangKhongs">
+            <EntityTypeMapping TypeName="banvemaybayModel.HangHangKhong">
+              <MappingFragment StoreEntitySet="HangHangKhong">
+                <ScalarProperty Name="MaHang" ColumnName="MaHang" />
+                <ScalarProperty Name="TenHang" ColumnName="TenHang" />
+                <ScalarProperty Name="QuocGia" ColumnName="QuocGia" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NguoiDungs">
+            <EntityTypeMapping TypeName="banvemaybayModel.NguoiDung">
+              <MappingFragment StoreEntitySet="NguoiDung">
+                <ScalarProperty Name="MaND" ColumnName="MaND" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+                <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+                <ScalarProperty Name="TenDangNhap" ColumnName="TenDangNhap" />
+                <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+                <ScalarProperty Name="IsAdmin" ColumnName="IsAdmin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SanBays">
+            <EntityTypeMapping TypeName="banvemaybayModel.SanBay">
+              <MappingFragment StoreEntitySet="SanBay">
+                <ScalarProperty Name="MaSanBay" ColumnName="MaSanBay" />
+                <ScalarProperty Name="TenSanBay" ColumnName="TenSanBay" />
+                <ScalarProperty Name="ThanhPho" ColumnName="ThanhPho" />
+                <ScalarProperty Name="QuocGia" ColumnName="QuocGia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ThanhToans">
+            <EntityTypeMapping TypeName="banvemaybayModel.ThanhToan">
+              <MappingFragment StoreEntitySet="ThanhToan">
+                <ScalarProperty Name="MaThanhToan" ColumnName="MaThanhToan" />
+                <ScalarProperty Name="MaDon" ColumnName="MaDon" />
+                <ScalarProperty Name="PhuongThuc" ColumnName="PhuongThuc" />
+                <ScalarProperty Name="NgayThanhToan" ColumnName="NgayThanhToan" />
+                <ScalarProperty Name="SoTien" ColumnName="SoTien" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VeMayBays">
+            <EntityTypeMapping TypeName="banvemaybayModel.VeMayBay">
+              <MappingFragment StoreEntitySet="VeMayBay">
+                <ScalarProperty Name="MaVe" ColumnName="MaVe" />
+                <ScalarProperty Name="MaChuyenBay" ColumnName="MaChuyenBay" />
+                <ScalarProperty Name="MaGhe" ColumnName="MaGhe" />
+                <ScalarProperty Name="GiaBan" ColumnName="GiaBan" />
+                <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+                <ScalarProperty Name="MaDon" ColumnName="MaDon" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

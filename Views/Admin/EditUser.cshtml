@@ -1,0 +1,175 @@
+﻿@model FlyBooking_DoAn.Models.NguoiDung
+
+@{
+    ViewBag.Title = "Sửa thông tin người dùng";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="card mt-3">
+    <div class="card-header">
+        <h4>Sửa thông tin người dùng</h4>
+    </div>
+
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <!-- Mã người dùng (không cho sửa) -->
+            <div class="mb-3">
+                <label class="form-label">Mã người dùng (ID)</label>
+                @Html.TextBoxFor(m => m.MaND, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+
+            <!-- Họ tên -->
+            <div class="mb-3">
+                <label class="form-label">Họ tên</label>
+                @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.HoTen, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Giới tính: chỉ Nam / Nữ -->
+            <div class="mb-3">
+                <label class="form-label">Giới tính</label>
+                @Html.DropDownListFor(
+                    m => m.GioiTinh,
+                    new SelectList(
+                        new[]
+                        {
+                            new { Value = "Nam", Text = "Nam" },
+                            new { Value = "Nữ", Text = "Nữ" }
+                        },
+                        "Value", "Text", Model.GioiTinh
+                    ),
+                    "-- Chọn giới tính --",
+                    new { @class = "form-select" }
+                )
+                @Html.ValidationMessageFor(m => m.GioiTinh, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Ngày sinh: không được lớn hơn hôm nay -->
+            <div class="mb-3">
+                <label class="form-label">Ngày sinh</label>
+                @Html.TextBoxFor(
+                    m => m.NgaySinh,
+                    new
+                    {
+                        @class = "form-control",
+                        type = "date",
+                        max = DateTime.Today.ToString("yyyy-MM-dd")
+                    })
+                @Html.ValidationMessageFor(m => m.NgaySinh, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Số điện thoại: chỉ 10 số -->
+            <div class="mb-3">
+                <label class="form-label">Số điện thoại</label>
+                @Html.TextBoxFor(
+                    m => m.SoDienThoai,
+                    new
+                    {
+                        @class = "form-control",
+                        maxlength = "10",
+                        pattern = "\\d{10}",
+                        title = "Số điện thoại phải gồm đúng 10 chữ số"
+                    })
+                @Html.ValidationMessageFor(m => m.SoDienThoai, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Địa chỉ: dropdown theo danh sách bạn yêu cầu -->
+            <div class="mb-3">
+                <label class="form-label">Địa chỉ</label>
+                @Html.DropDownListFor(
+                    m => m.DiaChi,
+                    new SelectList(
+                        new[]
+                        {
+                            new { Value = "Hà Nội", Text = "Hà Nội" },
+                            new { Value = "TP HCM", Text = "TP HCM" },
+                            new { Value = "Huế", Text = "Huế" },
+                            new { Value = "Bắc Ninh", Text = "Bắc Ninh" },
+                            new { Value = "Bình Dương", Text = "Bình Dương" },
+                            new { Value = "Đà Nẵng", Text = "Đà Nẵng" },
+                            new { Value = "Đồng Nai", Text = "Đồng Nai" }
+                        },
+                        "Value", "Text", Model.DiaChi
+                    ),
+                    "-- Chọn địa chỉ --",
+                    new { @class = "form-select" }
+                )
+                @Html.ValidationMessageFor(m => m.DiaChi, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Tên đăng nhập -->
+            <div class="mb-3">
+                <label class="form-label">Tên đăng nhập</label>
+                @Html.TextBoxFor(m => m.TenDangNhap, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.TenDangNhap, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Mật khẩu: có nút hiện/ẩn -->
+            <div class="mb-3">
+                <label class="form-label">Mật khẩu</label>
+                <div class="input-group">
+                    @Html.TextBoxFor(
+                        m => m.MatKhau,
+                        new
+                        {
+                            @class = "form-control",
+                            type = "password",
+                            id = "MatKhauInput"
+                        })
+                    <button type="button" class="btn btn-outline-secondary" onclick="togglePassword()">
+                        Hiện/Ẩn
+                    </button>
+                </div>
+                @Html.ValidationMessageFor(m => m.MatKhau, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Quyền: Admin / User (giữ nguyên cách dropdown) -->
+            <div class="mb-3">
+                <label class="form-label">Quyền</label>
+                @Html.DropDownListFor(
+                    m => m.IsAdmin,
+                    new SelectList(
+                        new[]
+                        {
+                            new { Value = "true", Text = "Admin" },
+                            new { Value = "false", Text = "User" }
+                        },
+                        "Value", "Text", Model.IsAdmin
+                    ),
+                    new { @class = "form-select" }
+                )
+                @Html.ValidationMessageFor(m => m.IsAdmin, "", new { @class = "text-danger" })
+            </div>
+
+            <button type="submit" class="btn btn-primary">Lưu lại</button>
+            <a href="@Url.Action("UserList", "Admin")" class="btn btn-secondary">Quay lại</a>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePassword() {
+            var input = document.getElementById("MatKhauInput");
+            if (!input) return;
+
+            if (input.type === "password") {
+                input.type = "text";
+            } else {
+                input.type = "password";
+            }
+        }
+    </script>
+}

@@ -1,0 +1,126 @@
+﻿@using Resources
+@model FlyBooking_DoAn.Models.ChuyenBay
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = Messages.FlightDetailsTitle;
+    var user = Session["User"] as FlyBooking_DoAn.Models.NguoiDung;
+}
+
+<div class="container mt-4">
+    <h3 class="mb-4">@Messages.FlightDetailsHeading</h3>
+
+    <div class="card shadow-sm p-4">
+        <!-- ====== THÔNG TIN CHUYẾN BAY ====== -->
+        <div class="row mb-2">
+            <div class="col-12">
+                <h5 class="fw-bold">@Model.SanBayDi → @Model.SanBayDen</h5>
+                <p class="text-muted">@Model.SanBay.TenSanBay → @Model.SanBay1.TenSanBay</p>
+            </div>
+            <div class="col-12">
+                <h5 class="fw-bold">@Messages.DepartureHeading</h5>
+                <p class="text-muted">@Model.GioKhoiHanh.ToString("HH:mm - dd/MM/yyyy")</p>
+            </div>
+            <div class="col-12">
+                <h5 class="fw-bold text-success">@Messages.BaseFarePerSeatHeading</h5>
+                <p id="giaVe" class="text-danger" style="font-size:20px;">
+                    @((Model.GiaVeCoBan.HasValue ? Model.GiaVeCoBan.Value.ToString("N0") : Messages.BaseFareNotUpdated) + " ₫")
+                </p>
+            </div>
+        </div>
+
+        <hr />
+
+        <!-- ====== THÔNG TIN NGƯỜI DÙNG ====== -->
+        <h5 class="fw-bold mb-2 mt-2">@Messages.BookerInfoHeading</h5>
+
+        @if (user != null)
+        {
+            <div class="row mt-1">
+                <div class="col-12 mb-2">
+                    <label>@Messages.FullNameLabel</label>
+                    <input class="form-control" value="@user.HoTen" disabled />
+                </div>
+                <div class="col-12 mb-2">
+                    <label>@Messages.GenderLabel</label>
+                    <input class="form-control" value="@user.GioiTinh" disabled />
+                </div>
+                <div class="col-12 mb-2">
+                    <label>@Messages.BirthDateLabel</label>
+                    <input class="form-control"
+                           value="@(user.NgaySinh.HasValue ? user.NgaySinh.Value.ToString("dd/MM/yyyy") : "")"
+                           disabled />
+                </div>
+                <div class="col-12 mb-2">
+                    <label>@Messages.EmailLabel</label>
+                    <input class="form-control" value="@user.Email" disabled />
+                </div>
+                <div class="col-12 mb-2">
+                    <label>@Messages.PhoneLabel</label>
+                    <input class="form-control" value="@user.SoDienThoai" disabled />
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning mt-2">@Messages.NotLoggedInWarning</div>
+        }
+
+        <hr />
+
+        <!-- ====== SỐ KHÁCH + GHẾ TRỐNG ====== -->
+        <div class="row mt-3">
+            <div class="col-12 mb-2">
+                <label class="fw-bold">@Messages.PassengerCountLabel</label>
+                <input id="soKhach" type="number" class="form-control" value="1" min="1" step="1" onchange="updateTotal()" />
+            </div>
+            <div class="col-12 mb-2">
+                <label class="fw-bold">@Messages.AvailableSeatsLabel</label>
+                <input id="gheTrong" type="text" class="form-control" value="@ViewBag.GheTrong" disabled />
+            </div>
+        </div>
+
+        <!-- ====== TỔNG GIÁ VÉ ====== -->
+        <div class="row mt-3">
+            <div class="col-12 mb-2">
+                <label class="fw-bold">@Messages.TotalFareLabel</label>
+                <input id="tongTien" class="form-control text-danger fw-bold"
+                       value="@((Model.GiaVeCoBan.HasValue ? Model.GiaVeCoBan.Value.ToString("N0") : "0") + " ₫")" disabled />
+            </div>
+        </div>
+
+        <div class="text-end mt-4">
+            <button class="btn btn-primary fw-bold" onclick="validatePassenger()">
+                @Messages.ContinueButton
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ================== FIX SCRIPT ERROR ================== -->
+<script>
+    // Dùng JSON encode để JS luôn nhận được số hợp lệ
+    const price = @Html.Raw(System.Web.Helpers.Json.Encode(Model.GiaVeCoBan ?? 0));
+
+    function updateTotal() {
+        let so = parseInt(document.getElementById("soKhach").value);
+        if (isNaN(so) || so <= 0) so = 1;
+
+        const total = so * price;
+        document.getElementById("tongTien").value =
+            total.toLocaleString("vi-VN") + " ₫";
+    }
+
+    function validatePassenger() {
+        const soKhach = parseInt(document.getElementById("soKhach").value);
+        const gheTrong = parseInt(document.getElementById("gheTrong").value);
+
+        if (isNaN(soKhach) || soKhach <= 0 || soKhach > gheTrong) {
+            alert("@Messages.InvalidPassengerValue");
+            return;
+        }
+
+        window.location.href =
+            '@Url.Action("Confirm", "Booking", new { flightId = Model.MaChuyenBay })'
+            + "&count=" + soKhach;
+    }
+</script>

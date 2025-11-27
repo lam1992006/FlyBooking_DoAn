@@ -1,0 +1,31 @@
+﻿@using Resources
+@model List<FlyBooking_DoAn.Models.DonDatVe>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = Messages.AdminOrderListTitle;
+}
+
+<h2>@Messages.AdminOrderListHeading</h2>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>@Messages.OrderId</th>
+                <th>@Messages.OrderDate</th>
+                <th>@Messages.Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model)
+            {
+                <tr>
+                    <td>@d.MaDon</td>
+                    <td>@d.NgayDat?.ToString("dd/MM/yyyy")</td>
+                    <td>@d.TrangThai</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

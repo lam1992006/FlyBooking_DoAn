@@ -1,0 +1,59 @@
+﻿@using Resources
+@model FlyBooking_DoAn.Models.ProfileViewModel
+@{
+    ViewBag.Title = Messages.ViewInfoTitle;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card shadow p-4">
+        <h3 class="text-center mb-4">@Messages.ViewInfoHeading</h3>
+        <hr />
+
+        <div class="row">
+            <div class="col-md-6">
+                <p>
+                    <strong>@Messages.FullNameLabel:</strong>
+                    @Html.DisplayFor(m => m.HoTen)
+                </p>
+                <p>
+                    <strong>@Messages.UsernameLabel:</strong>
+                    @Html.DisplayFor(m => m.TenDangNhap)
+                </p>
+                <p>
+                    <strong>@Messages.EmailLabel:</strong>
+                    @Html.DisplayFor(m => m.Email)
+                </p>
+                <p>
+                    <strong>@Messages.PhoneLabel:</strong>
+                    @Html.DisplayFor(m => m.SoDienThoai)
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <p>
+                    <strong>@Messages.UserIdLabel:</strong>
+                    @Html.DisplayFor(m => m.MaND)
+                </p>
+                <p>
+                    <strong>@Messages.GenderLabel:</strong>
+                    @Html.DisplayFor(m => m.GioiTinh)
+                </p>
+                <p>
+                    <strong>@Messages.BirthDateLabel:</strong>
+                    @Html.DisplayFor(m => m.NgaySinh)
+                </p>
+                <p>
+                    <strong>@Messages.AddressLabel:</strong>
+                    @Html.DisplayFor(m => m.DiaChi)
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="@Url.Action("EditInfo", "Login")" class="btn btn-primary">
+                @Messages.EditInfoButtonText
+            </a>
+        </div>
+    </div>
+</div>

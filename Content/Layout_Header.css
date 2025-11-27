@@ -1,0 +1,39 @@
+﻿body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.vna-header {
+    background-color: white;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 10px 0;
+}
+
+.vna-logo img {
+    height: 60px;
+}
+
+.vna-nav .nav-link {
+    color: #005baa;
+    font-weight: 500;
+    margin: 0 8px;
+}
+
+    .vna-nav .nav-link:hover {
+        color: #0072ce;
+    }
+
+.vna-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.vna-lang img {
+    height: 20px;
+    width: 30px;
+    border: 1px solid #ccc;
+}
+
+.dropdown-toggle::after {
+    margin-left: 5px;
+}

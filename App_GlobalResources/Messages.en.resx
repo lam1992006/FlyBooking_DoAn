@@ -1,0 +1,702 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutUs" xml:space="preserve">
+    <value>About Us</value>
+  </data>
+  <data name="AccountName" xml:space="preserve">
+    <value>AccountName</value>
+  </data>
+  <data name="AccountNumber" xml:space="preserve">
+    <value>AccountNumber</value>
+  </data>
+  <data name="AddressLabel" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="AddressPlaceholder" xml:space="preserve">
+    <value>Select address</value>
+  </data>
+  <data name="Address_BacNinh" xml:space="preserve">
+    <value>Bac Ninh</value>
+  </data>
+  <data name="Address_BinhDuong" xml:space="preserve">
+    <value>Binh Duong</value>
+  </data>
+  <data name="Address_DaNang" xml:space="preserve">
+    <value>Da Nang</value>
+  </data>
+  <data name="Address_DongNai" xml:space="preserve">
+    <value>Dong Nai</value>
+  </data>
+  <data name="Address_Hanoi" xml:space="preserve">
+    <value>Ha Noi</value>
+  </data>
+  <data name="Address_HCMC" xml:space="preserve">
+    <value>Ho Chi Minh City</value>
+  </data>
+  <data name="Address_Hue" xml:space="preserve">
+    <value>Hue</value>
+  </data>
+  <data name="AdminBookingHistoryHeading" xml:space="preserve">
+    <value>Booking history</value>
+  </data>
+  <data name="AdminBookingHistoryTitle" xml:space="preserve">
+    <value>Booking history</value>
+  </data>
+  <data name="AdminOrderListHeading" xml:space="preserve">
+    <value>Booking order list</value>
+  </data>
+  <data name="AdminOrderListTitle" xml:space="preserve">
+    <value>Booking order list</value>
+  </data>
+  <data name="Agency" xml:space="preserve">
+    <value>Agency</value>
+  </data>
+  <data name="AlreadyHaveAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="ArrivalPlace" xml:space="preserve">
+    <value>Arrival Place</value>
+  </data>
+  <data name="ArrivalPlacePlaceholder" xml:space="preserve">
+    <value>Enter arrival place</value>
+  </data>
+  <data name="AvailableSeatsLabel" xml:space="preserve">
+    <value>Available seats</value>
+  </data>
+  <data name="BanksAlt" xml:space="preserve">
+    <value>Bank logos</value>
+  </data>
+  <data name="BankSort" xml:space="preserve">
+    <value>Loại tài khoản</value>
+  </data>
+  <data name="BaseFareNotUpdated" xml:space="preserve">
+    <value>Not updated</value>
+  </data>
+  <data name="BaseFarePerSeatHeading" xml:space="preserve">
+    <value>Base fare per seat</value>
+  </data>
+  <data name="BirthDateLabel" xml:space="preserve">
+    <value>Date of birth</value>
+  </data>
+  <data name="BookerInfoHeading" xml:space="preserve">
+    <value>Booker information</value>
+  </data>
+  <data name="BookTicket" xml:space="preserve">
+    <value>Book Ticket</value>
+  </data>
+  <data name="BuyTicket" xml:space="preserve">
+    <value>Buy Ticket</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Careers" xml:space="preserve">
+    <value>Careers</value>
+  </data>
+  <data name="ChangePasswordHeading" xml:space="preserve">
+    <value>Change password (optional)</value>
+  </data>
+  <data name="CheckinGuide" xml:space="preserve">
+    <value>Check-in Guide</value>
+  </data>
+  <data name="ChooseFlightButton" xml:space="preserve">
+    <value>Choose this flight</value>
+  </data>
+  <data name="ConfirmNewPasswordLabel" xml:space="preserve">
+    <value>Confirm new password</value>
+  </data>
+  <data name="ConfirmPasswordLabel" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="ConfirmPasswordPlaceholder" xml:space="preserve">
+    <value>Re-enter password</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="ContinueButton" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="CurrentPasswordLabel" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="CustomerId" xml:space="preserve">
+    <value>Customer ID</value>
+  </data>
+  <data name="CustomerPolicy" xml:space="preserve">
+    <value>Customer Policy</value>
+  </data>
+  <data name="CustomerSupport" xml:space="preserve">
+    <value>Customer Support Center</value>
+  </data>
+  <data name="DepartureDate" xml:space="preserve">
+    <value>Departure Date</value>
+  </data>
+  <data name="DepartureHeading" xml:space="preserve">
+    <value>Departure</value>
+  </data>
+  <data name="DeparturePlace" xml:space="preserve">
+    <value>Departure Place</value>
+  </data>
+  <data name="DeparturePlacePlaceholder" xml:space="preserve">
+    <value>Enter departure place</value>
+  </data>
+  <data name="DepartureTime" xml:space="preserve">
+    <value>Departure time</value>
+  </data>
+  <data name="DobError" xml:space="preserve">
+    <value>Date of birth cannot be later than today's</value>
+  </data>
+  <data name="DobError1" xml:space="preserve">
+    <value>Date of birth cannot be later than today.</value>
+  </data>
+  <data name="EditInfoButtonText" xml:space="preserve">
+    <value>Edit information</value>
+  </data>
+  <data name="EditInfoHeading" xml:space="preserve">
+    <value>Edit personal information</value>
+  </data>
+  <data name="EditInfoTitle" xml:space="preserve">
+    <value>Edit personal information</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EmailPlaceholder" xml:space="preserve">
+    <value>Enter your email</value>
+  </data>
+  <data name="FindFlight" xml:space="preserve">
+    <value>Find Flight</value>
+  </data>
+  <data name="FlagAltEN" xml:space="preserve">
+    <value>United Kingdom flag</value>
+  </data>
+  <data name="FlagAltVI" xml:space="preserve">
+    <value>Vietnam flag</value>
+  </data>
+  <data name="FlightCode" xml:space="preserve">
+    <value>Flight code</value>
+  </data>
+  <data name="FlightDetailsHeading" xml:space="preserve">
+    <value>Flight details</value>
+  </data>
+  <data name="FlightDetailsTitle" xml:space="preserve">
+    <value>Flight details</value>
+  </data>
+  <data name="FlightDurationText" xml:space="preserve">
+    <value>{0} minutes</value>
+  </data>
+  <data name="FlightInfoHeading" xml:space="preserve">
+    <value>Flight information</value>
+  </data>
+  <data name="FlightSchedule" xml:space="preserve">
+    <value>Flight Schedule</value>
+  </data>
+  <data name="FooterText" xml:space="preserve">
+    <value>Airline Ticket Booking Website</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="FullNameLabel" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="FullNamePlaceholder" xml:space="preserve">
+    <value>Enter your full name</value>
+  </data>
+  <data name="GenderFemale" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="GenderLabel" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="GenderMale" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="GenderPlaceholder" xml:space="preserve">
+    <value>Select gender</value>
+  </data>
+  <data name="HasChildren" xml:space="preserve">
+    <value>HasChildren</value>
+  </data>
+  <data name="Hello" xml:space="preserve">
+    <value>Hello</value>
+  </data>
+  <data name="HelpCenter" xml:space="preserve">
+    <value>Help Center</value>
+  </data>
+  <data name="HomeBannerAlt" xml:space="preserve">
+    <value>Homepage banner</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="InvalidPassengerValue" xml:space="preserve">
+    <value>Invalid value. Please check the number of passengers and available seats.</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageVietnamese" xml:space="preserve">
+    <value>Vietnamese</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="LoginError" xml:space="preserve">
+    <value>Incorrect username or password.</value>
+  </data>
+  <data name="LoginHeading" xml:space="preserve">
+    <value>System login</value>
+  </data>
+  <data name="LoginNowLinkText" xml:space="preserve">
+    <value>Login now</value>
+  </data>
+  <data name="LoginTitle" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Login_ErrorAccPass" xml:space="preserve">
+    <value>Incorrect account or pass</value>
+  </data>
+  <data name="Login_ErrorAccPass1" xml:space="preserve">
+    <value>Invalid username or password.</value>
+  </data>
+  <data name="Login_PasswordRequired" xml:space="preserve">
+    <value>Please enter your password</value>
+  </data>
+  <data name="Login_UsernameRequired" xml:space="preserve">
+    <value>Please enter your username</value>
+  </data>
+  <data name="LogoAlt" xml:space="preserve">
+    <value>FlyBooking logo</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="MapAlt" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="NewPasswordLabel" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="NoAccountQuestion" xml:space="preserve">
+    <value>Don’t have an account?</value>
+  </data>
+  <data name="NoAccountRegister" xml:space="preserve">
+    <value>Don’t have an account? Register</value>
+  </data>
+  <data name="NoFlightAlt" xml:space="preserve">
+    <value>No matching flights illustration</value>
+  </data>
+  <data name="NoFlightSuggestion" xml:space="preserve">
+    <value>Please change your search information and try again.</value>
+  </data>
+  <data name="NoFlightTitle" xml:space="preserve">
+    <value>No matching flights found</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="NotificationEmpty" xml:space="preserve">
+    <value>No notifications available.</value>
+  </data>
+  <data name="NotificationTitle" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="NotLoggedInWarning" xml:space="preserve">
+    <value>You are not logged in. Please log in to continue.</value>
+  </data>
+  <data name="OrderDate" xml:space="preserve">
+    <value>Order date</value>
+  </data>
+  <data name="OrderFailedMessage" xml:space="preserve">
+    <value>Your flight booking order #{0} has failed to process.</value>
+  </data>
+  <data name="OrderFailedStatus" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="OrderId" xml:space="preserve">
+    <value>Order ID</value>
+  </data>
+  <data name="OrderPendingMessage" xml:space="preserve">
+    <value>Your flight booking order #{0} is being processed.</value>
+  </data>
+  <data name="OrderPendingStatus" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="OrderSuccessMessage" xml:space="preserve">
+    <value>Your flight booking order #{0} has been successfully processed.</value>
+  </data>
+  <data name="OrderSuccessStatus" xml:space="preserve">
+    <value>Successful</value>
+  </data>
+  <data name="OrderUnknownStatusMessage" xml:space="preserve">
+    <value>Your flight booking order #{0} has status: {1}.</value>
+  </data>
+  <data name="Partners" xml:space="preserve">
+    <value>Partners</value>
+  </data>
+  <data name="PassengerCount" xml:space="preserve">
+    <value>Number of passengers</value>
+  </data>
+  <data name="PassengerCountLabel" xml:space="preserve">
+    <value>Number of passengers</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>Enter your password</value>
+  </data>
+  <data name="Payment1" xml:space="preserve">
+    <value>&lt;b&gt;Pay in cash at HuflitFlyBooking office:&lt;/b&gt; After booking successfully, please visit HuflitFlyBooking office to pay and receive tickets.</value>
+  </data>
+  <data name="Payment2" xml:space="preserve">
+    <value>&lt;b&gt;Pay via OnePay:&lt;/b&gt; OnePay accepts Visa, and local Vietnam bank cards.</value>
+  </data>
+  <data name="Payment3" xml:space="preserve">
+    <value>&lt;b&gt;Pay via bank transfer:&lt;/b&gt; You can transfer directly at the bank, via ATM or Internet Banking.</value>
+  </data>
+  <data name="PaymentConfirmedButton" xml:space="preserve">
+    <value>Confirm payment</value>
+  </data>
+  <data name="PersonalInfoMenu" xml:space="preserve">
+    <value>Personal information</value>
+  </data>
+  <data name="PhoneLabel" xml:space="preserve">
+    <value>Phone number</value>
+  </data>
+  <data name="PhonePlaceholder" xml:space="preserve">
+    <value>e.g. 0987654321</value>
+  </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Plan Trip</value>
+  </data>
+  <data name="PricePerSeat" xml:space="preserve">
+    <value>Price per seat</value>
+  </data>
+  <data name="PriorityService" xml:space="preserve">
+    <value>Priority Service</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Profile_AddressRequired" xml:space="preserve">
+    <value>Please select an address.</value>
+  </data>
+  <data name="Profile_CurrentPasswordRequired" xml:space="preserve">
+    <value>Please enter your current password.</value>
+  </data>
+  <data name="Profile_CurrentPasswordWrong" xml:space="preserve">
+    <value>The current password is incorrect.</value>
+  </data>
+  <data name="Profile_EmailExists" xml:space="preserve">
+    <value>This email address is already used by another user.</value>
+  </data>
+  <data name="Profile_GenderRequired" xml:space="preserve">
+    <value>Please select a gender.</value>
+  </data>
+  <data name="Profile_NewPasswordConfirmNotMatch" xml:space="preserve">
+    <value>The new password and confirmation password do not match.</value>
+  </data>
+  <data name="Profile_NewPasswordMinLength" xml:space="preserve">
+    <value>The new password must be at least 6 characters long.</value>
+  </data>
+  <data name="Profile_NewPasswordRequired" xml:space="preserve">
+    <value>Please enter a new password.</value>
+  </data>
+  <data name="Profile_Phone10Digits" xml:space="preserve">
+    <value>Phone number must contain exactly 10 digits.</value>
+  </data>
+  <data name="Profile_UpdateSuccessMessage" xml:space="preserve">
+    <value>Profile updated successfully!</value>
+  </data>
+  <data name="QrCodeAlt" xml:space="preserve">
+    <value>QR code for payment verification</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="RegisterButton" xml:space="preserve">
+    <value>Register account</value>
+  </data>
+  <data name="RegisterHeading" xml:space="preserve">
+    <value>Create a new account</value>
+  </data>
+  <data name="RegisterNowLinkText" xml:space="preserve">
+    <value>Register now</value>
+  </data>
+  <data name="RegisterTitle" xml:space="preserve">
+    <value>Register account</value>
+  </data>
+  <data name="Register_AddressRequired" xml:space="preserve">
+    <value>Please select an address.</value>
+  </data>
+  <data name="Register_EmailExists" xml:space="preserve">
+    <value>This email address has already been used.</value>
+  </data>
+  <data name="Register_GenderRequired" xml:space="preserve">
+    <value>Please select a gender.</value>
+  </data>
+  <data name="Register_Phone10Digits" xml:space="preserve">
+    <value>Phone number must contain exactly 10 digits.</value>
+  </data>
+  <data name="Register_SuccessMessage" xml:space="preserve">
+    <value>Registration successful! Please log in.</value>
+  </data>
+  <data name="Register_UsernameExists" xml:space="preserve">
+    <value>This username already exists.</value>
+  </data>
+  <data name="SaveChangesButton" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="SearchFlights" xml:space="preserve">
+    <value>SearchFlights</value>
+  </data>
+  <data name="SearchResultHeading" xml:space="preserve">
+    <value>Flight search results</value>
+  </data>
+  <data name="SearchResultTitle" xml:space="preserve">
+    <value>Flight search results</value>
+  </data>
+  <data name="SeatInfoHeading" xml:space="preserve">
+    <value>Seat information</value>
+  </data>
+  <data name="SelectedSeats" xml:space="preserve">
+    <value>Selected seats</value>
+  </data>
+  <data name="ShowPasswordButton" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Signin" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Signup" xml:space="preserve">
+    <value>Sign up</value>
+  </data>
+  <data name="SiteMap" xml:space="preserve">
+    <value>Site Map</value>
+  </data>
+  <data name="SortByDepartureTime" xml:space="preserve">
+    <value>Departure time</value>
+  </data>
+  <data name="SortByDuration" xml:space="preserve">
+    <value>Flight duration</value>
+  </data>
+  <data name="SortByPriceAsc" xml:space="preserve">
+    <value>Ticket price (ascending)</value>
+  </data>
+  <data name="SortByPriceDesc" xml:space="preserve">
+    <value>Ticket price (descending)</value>
+  </data>
+  <data name="SortPlaceholder" xml:space="preserve">
+    <value>Sort by...</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="StatusProcessing" xml:space="preserve">
+    <value>Processing</value>
+  </data>
+  <data name="Support" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="Terms" xml:space="preserve">
+    <value>Terms of Use</value>
+  </data>
+  <data name="TicketConfirmTitle" xml:space="preserve">
+    <value>Ticket confirmation</value>
+  </data>
+  <data name="TicketLookup" xml:space="preserve">
+    <value>Ticket Lookup</value>
+  </data>
+  <data name="TicketMethod1" xml:space="preserve">
+    <value>&lt;b&gt;Directly on the website – fastest and most convenient&lt;/b&gt;</value>
+  </data>
+  <data name="TicketMethod2" xml:space="preserve">
+    <value>&lt;b&gt;Via chat (Zalo, Facebook, Messenger, Instagram)&lt;/b&gt;</value>
+  </data>
+  <data name="TicketMethod3" xml:space="preserve">
+    <value>&lt;b&gt;Call HuflitFlyBooking hotline &lt;/b&gt;</value>
+  </data>
+  <data name="TicketMethod3_Detail" xml:space="preserve">
+    <value>Hotline: (+84) 987 309 313 – (+84) 979 312 913</value>
+  </data>
+  <data name="TicketMethod4" xml:space="preserve">
+    <value>&lt;b&gt;Visit Fly Corp office&lt;/b&gt;</value>
+  </data>
+  <data name="TicketMethod4_Detail" xml:space="preserve">
+    <value>Address: 10 National Highway 22, Tan Xuan Commune, Hoc Mon District, Ho Chi Minh City.</value>
+  </data>
+  <data name="Title_PaymentMethods" xml:space="preserve">
+    <value>PAYMENT METHODS</value>
+  </data>
+  <data name="Title_TicketMethods" xml:space="preserve">
+    <value>HOW TO BUY CHEAP FLIGHT TICKETS</value>
+  </data>
+  <data name="TotalAmount" xml:space="preserve">
+    <value>Total amount</value>
+  </data>
+  <data name="TotalFareLabel" xml:space="preserve">
+    <value>Total fare</value>
+  </data>
+  <data name="TravelGuide" xml:space="preserve">
+    <value>Travel Guide</value>
+  </data>
+  <data name="TripInfo" xml:space="preserve">
+    <value>Trip Information</value>
+  </data>
+  <data name="UserIdLabel" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="UsernameLabel" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="UsernamePlaceholder" xml:space="preserve">
+    <value>Enter your username</value>
+  </data>
+  <data name="UsernameRegisterPlaceholder" xml:space="preserve">
+    <value>Enter username (6–20 characters)</value>
+  </data>
+  <data name="ViewHistory" xml:space="preserve">
+    <value>View History</value>
+  </data>
+  <data name="ViewInfo" xml:space="preserve">
+    <value>ViewInfo</value>
+  </data>
+  <data name="ViewInfoHeading" xml:space="preserve">
+    <value>Personal information</value>
+  </data>
+  <data name="ViewInfoTitle" xml:space="preserve">
+    <value>Personal information</value>
+  </data>
+</root>

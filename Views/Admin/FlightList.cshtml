@@ -1,0 +1,90 @@
+﻿@model IEnumerable<FlyBooking_DoAn.Models.ChuyenBay>
+
+@{
+    ViewBag.Title = "Danh sách chuyến bay";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<h3>Danh sách chuyến bay</h3>
+<hr />
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<p>
+    <a href="@Url.Action("CreateFlight", "Admin")" class="btn btn-primary">
+        + Thêm chuyến bay
+    </a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Mã chuyến bay</th>
+            <th>Hãng</th>A
+            <th>Sân bay đi</th>
+            <th>Sân bay đến</th>
+            <th>Giờ khởi hành</th>
+            <th>Giờ đến</th>
+            <th>Giá vé cơ bản</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                var maCb = (item.MaChuyenBay ?? "").Trim();   
+
+                <tr>
+                    <td>@maCb</td>
+                    <td>@(item.HangHangKhong != null ? item.HangHangKhong.TenHang : item.MaHang)</td>
+
+                    <td>@(item.SanBay1 != null ? item.SanBay1.TenSanBay : item.SanBayDen)</td>
+                    <td>@(item.SanBay != null ? item.SanBay.TenSanBay : item.SanBayDi)</td>
+                    <td>@item.GioKhoiHanh.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.GioDen.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@string.Format("{0:N0} đ", item.GiaVeCoBan ?? 0)</td>
+                    <td>
+                        @Html.ActionLink(
+                            "Sửa",
+                            "EditFlight",
+                            "Admin",
+                            new { id = maCb },         // 👈 ĐÃ TRIM TRƯỚC KHI GỬI
+                            new { @class = "btn btn-sm btn-warning" }
+                        )
+
+                        @using (Html.BeginForm("DeleteFlight", "Admin", FormMethod.Post, new { style = "display:inline-block; margin-left:4px;" }))
+                        {
+                            @Html.Hidden("id", maCb)
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Xóa chuyến bay @maCb ?');">
+                                Xóa
+                            </button>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="8" class="text-center text-muted">
+                    Không có chuyến bay nào.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

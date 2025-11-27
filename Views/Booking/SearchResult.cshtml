@@ -1,0 +1,94 @@
+﻿@using Resources
+@model List<FlyBooking_DoAn.Models.ChuyenBay>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = Messages.SearchResultTitle;
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="m-0">@Messages.SearchResultHeading</h3>
+
+        <!-- SORT DROPDOWN -->
+        <form method="get" action="@Url.Action("SearchResult", "Booking")" class="d-flex">
+
+            <input type="hidden" name="from" value="@Request.QueryString["from"]" />
+            <input type="hidden" name="to" value="@Request.QueryString["to"]" />
+            <input type="hidden" name="date" value="@Request.QueryString["date"]" />
+            <input type="hidden" name="coTreEm" value="@Request.QueryString["coTreEm"]" />
+
+            <select name="sort" class="form-select" style="width:200px;" onchange="this.form.submit()">
+                <option value="">@Messages.SortPlaceholder</option>
+                <option value="gia" @(Request["sort"] == "gia" ? "selected" : "")>
+                    @Messages.SortByPriceAsc
+                </option>
+                <option value="gia_desc" @(Request["sort"] == "gia_desc" ? "selected" : "")>
+                    @Messages.SortByPriceDesc
+                </option>
+                <option value="khoihanh" @(Request["sort"] == "khoihanh" ? "selected" : "")>
+                    @Messages.SortByDepartureTime
+                </option>
+                <option value="tg" @(Request["sort"] == "tg" ? "selected" : "")>
+                    @Messages.SortByDuration
+                </option>
+            </select>
+        </form>
+    </div>
+
+    @* Nếu không có chuyến bay *@
+    @if (TempData["NoFlight"] != null || Model == null || Model.Count == 0)
+    {
+        <div class="text-center mt-5">
+            <img src="~/Content/images/no-flight.png" style="width:130px;" alt="@Messages.NoFlightAlt" />
+            <h4 class="mt-3">@Messages.NoFlightTitle</h4>
+            <p>@Messages.NoFlightSuggestion</p>
+        </div>
+    }
+    else
+    {
+        @* DANH SÁCH CÁC CHUYẾN BAY *@
+        foreach (var item in Model)
+        {
+            <div class="card shadow-sm mb-3 p-3">
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <h5 class="fw-bold">@item.MaChuyenBay</h5>
+                        <p>@item.HangHangKhong.TenHang</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <strong>@item.SanBay.TenSanBay</strong> <!-- Tên sân bay đi -->
+                                <p class="text-muted">@item.GioKhoiHanh.ToString("HH:mm dd/MM")</p>
+                            </div>
+
+                            <div class="text-center">
+                                <i class="fa fa-plane" style="font-size:24px;"></i>
+                                <p>@string.Format(Messages.FlightDurationText, item.ThoiGianBay)</p>
+                            </div>
+
+                            <div>
+                                <strong>@item.SanBay1.TenSanBay</strong> <!-- Tên sân bay đến -->
+                                <p class="text-muted">@item.GioDen.ToString("HH:mm dd/MM")</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 text-end">
+                        <h4 class="text-primary fw-bold">
+                            @item.GiaVeCoBan.Value.ToString("N0") ₫
+                        </h4>
+
+                        <a href="@Url.Action("Detail", "Booking", new { flightId = item.MaChuyenBay.Trim() })"
+                           class="btn btn-warning w-100 mt-2 fw-bold">
+                            @Messages.ChooseFlightButton
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

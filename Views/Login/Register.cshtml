@@ -1,0 +1,153 @@
+﻿@using Resources
+@model FlyBooking_DoAn.Models.RegisterViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = Messages.RegisterTitle;
+}
+
+<div class="container mt-5" style="max-width: 650px;">
+    <div class="card shadow p-4">
+        <h3 class="text-center mb-4">@Messages.RegisterHeading</h3>
+
+        @using (Html.BeginForm("Register", "Login", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+            <!-- Full Name -->
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.HoTen, Messages.FullNameLabel)
+                @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control", placeholder = Messages.FullNamePlaceholder })
+                @Html.ValidationMessageFor(m => m.HoTen, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Username -->
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.TenDangNhap, Messages.UsernameLabel)
+                @Html.TextBoxFor(m => m.TenDangNhap, new { @class = "form-control", placeholder = Messages.UsernameRegisterPlaceholder })
+                @Html.ValidationMessageFor(m => m.TenDangNhap, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Email -->
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Email, Messages.EmailLabel)
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", placeholder = Messages.EmailPlaceholder })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Birthdate -->
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.NgaySinh, Messages.BirthDateLabel)
+                @Html.TextBoxFor(
+                    m => m.NgaySinh,
+                    "{0:yyyy-MM-dd}",
+                    new
+                    {
+                        @class = "form-control",
+                        type = "date",
+                        max = DateTime.Today.ToString("yyyy-MM-dd")
+                    }
+                )
+                @Html.ValidationMessageFor(m => m.NgaySinh, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.GioiTinh, Messages.GenderLabel)
+                @Html.DropDownListFor(
+                    m => m.GioiTinh,
+                    new SelectList(
+                        new[]
+                        {
+                            new { Value = "Nam", Text = Messages.GenderMale },
+                            new { Value = "Nữ", Text = Messages.GenderFemale }
+                        },
+                        "Value", "Text"
+                    ),
+                    Messages.GenderPlaceholder,
+                    new { @class = "form-control" }
+                )
+                @Html.ValidationMessageFor(m => m.GioiTinh, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.SoDienThoai, Messages.PhoneLabel)
+                @Html.TextBoxFor(
+                    m => m.SoDienThoai,
+                    new
+                    {
+                        @class = "form-control",
+                        placeholder = Messages.PhonePlaceholder,
+                        maxlength = "10",
+                        onkeypress = "return event.charCode>=48 && event.charCode<=57"
+                    }
+                )
+                @Html.ValidationMessageFor(m => m.SoDienThoai, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Address -->
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.DiaChi, Messages.AddressLabel)
+                @Html.DropDownListFor(
+                    m => m.DiaChi,
+                    new SelectList(
+                        new[]
+                        {
+                            new { Value = "Hà Nội", Text = Messages.Address_Hanoi },
+                            new { Value = "TP HCM", Text = Messages.Address_HCMC },
+                            new { Value = "Huế", Text = Messages.Address_Hue },
+                            new { Value = "Bắc Ninh", Text = Messages.Address_BacNinh },
+                            new { Value = "Bình Dương", Text = Messages.Address_BinhDuong },
+                            new { Value = "Đà Nẵng", Text = Messages.Address_DaNang },
+                            new { Value = "Đồng Nai", Text = Messages.Address_DongNai }
+                        },
+                        "Value", "Text"
+                    ),
+                    Messages.AddressPlaceholder,
+                    new { @class = "form-control" }
+                )
+                @Html.ValidationMessageFor(m => m.DiaChi, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Password -->
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.MatKhau, Messages.PasswordLabel)
+                <div class="input-group">
+                    @Html.PasswordFor(m => m.MatKhau, new { @class = "form-control", id = "password", placeholder = Messages.PasswordPlaceholder })
+                    <button type="button" class="btn btn-outline-secondary" onclick="togglePassword()">@Messages.ShowPasswordButton</button>
+                </div>
+                @Html.ValidationMessageFor(m => m.MatKhau, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group mb-4">
+                @Html.LabelFor(m => m.XacNhanMatKhau, Messages.ConfirmPasswordLabel)
+                @Html.PasswordFor(m => m.XacNhanMatKhau, new { @class = "form-control", placeholder = Messages.ConfirmPasswordPlaceholder })
+                @Html.ValidationMessageFor(m => m.XacNhanMatKhau, "", new { @class = "text-danger" })
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">@Messages.RegisterButton</button>
+
+            <div class="text-center mt-3">
+                <p>
+                    @Messages.AlreadyHaveAccount
+                    <a href="@Url.Action("Login", "Login")">@Messages.LoginNowLinkText</a>
+                </p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        function togglePassword() {
+            var input = document.getElementById("password");
+            if (!input) return;
+            input.type = (input.type === "password") ? "text" : "password";
+        }
+    </script>
+}

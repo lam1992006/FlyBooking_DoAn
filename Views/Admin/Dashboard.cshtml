@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<h2>Dashboard</h2>
+
+<!-- Thống kê nhanh -->
+<div>
+    @Html.Action("ThongKeNhanh", "Admin")
+</div>
+
+<hr />
+
+<div class="row">
+
+    <!-- Đơn đặt vé gần nhất -->
+    <div class="col-md-8" id="DonGanNhatContainer">
+        @Html.Action("LoadDonGanNhat", "Admin")
+    </div>
+
+    <!-- Thông báo realtime -->
+    <div class="col-md-4" id="ThongBaoContainer">
+        @Html.Partial("_ThongBaoMoi") <!-- UI mẫu -->
+    </div>
+
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        // Reload thông báo mỗi 10 giây
+        setInterval(function () {
+            $("#ThongBaoContainer").load("/Admin/LoadThongBaoMoi");
+        }, 10000);
+
+        // Reload đơn gần nhất khi load trang
+        $(document).ready(function () {
+            $("#DonGanNhatContainer").load("/Admin/LoadDonGanNhat");
+        });
+    </script>
+}

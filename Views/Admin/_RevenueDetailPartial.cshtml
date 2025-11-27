@@ -1,0 +1,48 @@
+﻿@model List<FlyBooking_DoAn.Models.RevenueDetailVM>
+
+<div class="card shadow-sm p-3">
+    <h5 class="card-title text-primary">
+        <i class="fa-solid fa-table me-2"></i> Chi tiết doanh thu theo tháng
+    </h5>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover mt-3">
+            <thead class="table-light">
+                <tr>
+                    <th>Thời gian</th>
+                    <th class="text-end">Tổng Doanh thu</th>
+                    <th class="text-center">Số đơn thành công</th>
+                    <th class="text-end">Trung bình / Đơn</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.ThangNam</strong></td>
+                            <td class="text-end text-success fw-bold">
+                                @item.TongDoanhThu.ToString("N0") đ
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-info text-dark">@item.TongSoDon đơn</span>
+                            </td>
+                            <td class="text-end">
+                                @item.DoanhThuTrungBinh.ToString("N0") đ
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            <i class="fa-solid fa-box-open fa-2x mb-2"></i><br />
+                            Chưa có dữ liệu doanh thu trong 6 tháng qua.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

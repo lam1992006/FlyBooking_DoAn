@@ -1,0 +1,769 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutUs" xml:space="preserve">
+    <value>Giới thiệu</value>
+  </data>
+  <data name="AccountName" xml:space="preserve">
+    <value>Tên tài khoản
+</value>
+  </data>
+  <data name="AccountNumber" xml:space="preserve">
+    <value>Số tài khoản</value>
+  </data>
+  <data name="AddressLabel" xml:space="preserve">
+    <value>Địa chỉ</value>
+  </data>
+  <data name="AddressPlaceholder" xml:space="preserve">
+    <value>Chọn địa chỉ</value>
+  </data>
+  <data name="Address_BacNinh" xml:space="preserve">
+    <value>Bắc Ninh</value>
+  </data>
+  <data name="Address_BinhDuong" xml:space="preserve">
+    <value>Bình Dương</value>
+  </data>
+  <data name="Address_DaNang" xml:space="preserve">
+    <value>Đà Nẵng</value>
+  </data>
+  <data name="Address_DongNai" xml:space="preserve">
+    <value>Đồng Nai</value>
+  </data>
+  <data name="Address_Hanoi" xml:space="preserve">
+    <value>Hà Nội</value>
+  </data>
+  <data name="Address_HCMC" xml:space="preserve">
+    <value>TP. Hồ Chí Minh</value>
+  </data>
+  <data name="Address_Hue" xml:space="preserve">
+    <value>Huế</value>
+  </data>
+  <data name="AdminBookingHistoryHeading" xml:space="preserve">
+    <value>Lịch sử đặt vé</value>
+  </data>
+  <data name="AdminBookingHistoryTitle" xml:space="preserve">
+    <value>Lịch sử đặt vé</value>
+  </data>
+  <data name="AdminOrderListHeading" xml:space="preserve">
+    <value>Danh sách đơn đặt vé</value>
+  </data>
+  <data name="AdminOrderListTitle" xml:space="preserve">
+    <value>Danh sách đơn đặt vé</value>
+  </data>
+  <data name="Agency" xml:space="preserve">
+    <value>Đại lý</value>
+  </data>
+  <data name="AlreadyHaveAccount" xml:space="preserve">
+    <value>Đã có tài khoản?</value>
+  </data>
+  <data name="ApproveOrder_NotFoundOrCanceled" xml:space="preserve">
+    <value>Đơn hàng không tồn tại hoặc đã bị hủy.</value>
+  </data>
+  <data name="ApproveOrder_SuccessMessage" xml:space="preserve">
+    <value>Đơn {0} đã được DUYỆT thành công.</value>
+  </data>
+  <data name="ArrivalPlace" xml:space="preserve">
+    <value>Nơi đến?</value>
+  </data>
+  <data name="ArrivalPlacePlaceholder" xml:space="preserve">
+    <value>Nhập nơi đến</value>
+  </data>
+  <data name="AvailableSeatsLabel" xml:space="preserve">
+    <value>Ghế trống</value>
+  </data>
+  <data name="BanksAlt" xml:space="preserve">
+    <value>Logo ngân hàng</value>
+  </data>
+  <data name="BankSort" xml:space="preserve">
+    <value>Loại tài khoản</value>
+  </data>
+  <data name="BaseFareNotUpdated" xml:space="preserve">
+    <value>Chưa cập nhật</value>
+  </data>
+  <data name="BaseFarePerSeatHeading" xml:space="preserve">
+    <value>Giá vé / 1 ghế</value>
+  </data>
+  <data name="BirthDateLabel" xml:space="preserve">
+    <value>Ngày sinh</value>
+  </data>
+  <data name="BookerInfoHeading" xml:space="preserve">
+    <value>Thông tin người đặt</value>
+  </data>
+  <data name="BookingSucces" xml:space="preserve">
+    <value>Đặt vé thành công, vui lòng kiểm tra thông báo để cập nhật</value>
+  </data>
+  <data name="BookTicket" xml:space="preserve">
+    <value>Đặt vé</value>
+  </data>
+  <data name="BuyTicket" xml:space="preserve">
+    <value>Mua vé</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="CancelOrder_NotFoundOrCanceled" xml:space="preserve">
+    <value>Không tìm thấy đơn hàng hoặc đơn đã bị hủy.</value>
+  </data>
+  <data name="CancelOrder_SuccessMessage" xml:space="preserve">
+    <value>Đơn {0} đã được hủy thành công! Các ghế đã được mở lại.</value>
+  </data>
+  <data name="Careers" xml:space="preserve">
+    <value>Tuyển dụng</value>
+  </data>
+  <data name="ChangePasswordHeading" xml:space="preserve">
+    <value>Đổi mật khẩu (không bắt buộc)</value>
+  </data>
+  <data name="CheckinGuide" xml:space="preserve">
+    <value>Hướng dẫn check-in</value>
+  </data>
+  <data name="ChooseFlightButton" xml:space="preserve">
+    <value>Chọn chuyến bay</value>
+  </data>
+  <data name="ConfirmNewPasswordLabel" xml:space="preserve">
+    <value>Xác nhận mật khẩu mới</value>
+  </data>
+  <data name="ConfirmPasswordLabel" xml:space="preserve">
+    <value>Xác nhận mật khẩu</value>
+  </data>
+  <data name="ConfirmPasswordPlaceholder" xml:space="preserve">
+    <value>Nhập lại mật khẩu</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Liên hệ</value>
+  </data>
+  <data name="ContinueButton" xml:space="preserve">
+    <value>Tiếp tục</value>
+  </data>
+  <data name="CreateFlight_MaHangRequired" xml:space="preserve">
+    <value>Vui lòng chọn hãng hàng không.</value>
+  </data>
+  <data name="CreateFlight_SuccessMessage" xml:space="preserve">
+    <value>Chuyến bay đã được tạo thành công</value>
+  </data>
+  <data name="CurrentPasswordLabel" xml:space="preserve">
+    <value>Mật khẩu hiện tại</value>
+  </data>
+  <data name="CustomerId" xml:space="preserve">
+    <value>Mã khách hàng</value>
+  </data>
+  <data name="CustomerPolicy" xml:space="preserve">
+    <value>Chính sách khách hàng</value>
+  </data>
+  <data name="CustomerSupport" xml:space="preserve">
+    <value>Trung tâm hỗ trợ khách hàng</value>
+  </data>
+  <data name="DeleteFlight_HasTicketsError" xml:space="preserve">
+    <value>Không thể xóa chuyến bay đã có vé được đặt.</value>
+  </data>
+  <data name="DeleteFlight_SuccessMessage" xml:space="preserve">
+    <value>Xóa thành công!</value>
+  </data>
+  <data name="DeleteUser_HasNonFailedOrders" xml:space="preserve">
+    <value>Không thể xóa user này vì còn đơn đặt vé chưa thất bại.</value>
+  </data>
+  <data name="DeleteUser_SuccessMessage" xml:space="preserve">
+    <value>Đã xóa user và các đơn đặt vé thất bại liên quan.</value>
+  </data>
+  <data name="DepartureDate" xml:space="preserve">
+    <value>Ngày đi</value>
+  </data>
+  <data name="DepartureHeading" xml:space="preserve">
+    <value>Khởi hành</value>
+  </data>
+  <data name="DeparturePlace" xml:space="preserve">
+    <value>Nơi khởi hành?</value>
+  </data>
+  <data name="DeparturePlacePlaceholder" xml:space="preserve">
+    <value>Nhập nơi khởi hành</value>
+  </data>
+  <data name="DepartureTime" xml:space="preserve">
+    <value>Thời gian khởi hành</value>
+  </data>
+  <data name="DobError" xml:space="preserve">
+    <value>Ngày sinh không được lớn hơn ngày hôm nay</value>
+  </data>
+  <data name="DobError1" xml:space="preserve">
+    <value>Ngày sinh không được lớn hơn ngày hôm nay.</value>
+  </data>
+  <data name="EditFlight_InvalidFlightCode" xml:space="preserve">
+    <value>Mã chuyến bay không hợp lệ.</value>
+  </data>
+  <data name="EditFlight_NotFoundByCode" xml:space="preserve">
+    <value>Không tìm thấy chuyến bay có mã: {0}</value>
+  </data>
+  <data name="EditFlight_UpdateSuccess" xml:space="preserve">
+    <value>Cập nhật chuyến bay thành công!</value>
+  </data>
+  <data name="EditInfoButtonText" xml:space="preserve">
+    <value>Chỉnh sửa thông tin</value>
+  </data>
+  <data name="EditInfoHeading" xml:space="preserve">
+    <value>Chỉnh sửa thông tin cá nhân</value>
+  </data>
+  <data name="EditInfoTitle" xml:space="preserve">
+    <value>Chỉnh sửa thông tin cá nhân</value>
+  </data>
+  <data name="EditUser_NgaySinhNotFuture" xml:space="preserve">
+    <value>Ngày sinh không được lớn hơn ngày hôm nay.</value>
+  </data>
+  <data name="EditUser_SoDienThoai10Digits" xml:space="preserve">
+    <value>Số điện thoại phải gồm đúng 10 chữ số.</value>
+  </data>
+  <data name="EditUser_SuccessMessage" xml:space="preserve">
+    <value>Cập nhật người dùng thành công.</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EmailPlaceholder" xml:space="preserve">
+    <value>Nhập email</value>
+  </data>
+  <data name="FindFlight" xml:space="preserve">
+    <value>Tìm chuyến bay</value>
+  </data>
+  <data name="FlagAltEN" xml:space="preserve">
+    <value>Cờ Anh</value>
+  </data>
+  <data name="FlagAltVI" xml:space="preserve">
+    <value>Cờ Việt Nam</value>
+  </data>
+  <data name="FlightCode" xml:space="preserve">
+    <value>Mã chuyến bay</value>
+  </data>
+  <data name="FlightDetailsHeading" xml:space="preserve">
+    <value>Chi tiết chuyến bay</value>
+  </data>
+  <data name="FlightDetailsTitle" xml:space="preserve">
+    <value>Chi tiết chuyến bay</value>
+  </data>
+  <data name="FlightDurationText" xml:space="preserve">
+    <value>{0} phút</value>
+  </data>
+  <data name="FlightInfoHeading" xml:space="preserve">
+    <value>Thông tin chuyến bay</value>
+  </data>
+  <data name="FlightSchedule" xml:space="preserve">
+    <value>Lịch bay</value>
+  </data>
+  <data name="Flight_GioDenAfterGioKhoiHanh" xml:space="preserve">
+    <value>Giờ đến phải sau giờ khởi hành.</value>
+  </data>
+  <data name="Flight_SanBayDiDenNotSame" xml:space="preserve">
+    <value>Sân bay đi và đến không được trùng nhau.</value>
+  </data>
+  <data name="Flight_SaveError" xml:space="preserve">
+    <value>Đã xảy ra lỗi khi lưu chuyến bay. Vui lòng thử lại sau hoặc liên admin để được xử lý.</value>
+  </data>
+  <data name="FooterText" xml:space="preserve">
+    <value>Website đặt vé máy bay trực tuyến</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>Từ</value>
+  </data>
+  <data name="FullNameLabel" xml:space="preserve">
+    <value>Họ tên</value>
+  </data>
+  <data name="FullNamePlaceholder" xml:space="preserve">
+    <value>Nhập họ tên</value>
+  </data>
+  <data name="GenderFemale" xml:space="preserve">
+    <value>Nữ</value>
+  </data>
+  <data name="GenderLabel" xml:space="preserve">
+    <value>Giới tính</value>
+  </data>
+  <data name="GenderMale" xml:space="preserve">
+    <value>Nam</value>
+  </data>
+  <data name="GenderPlaceholder" xml:space="preserve">
+    <value>Chọn giới tính</value>
+  </data>
+  <data name="HasChildren" xml:space="preserve">
+    <value>Có trẻ em</value>
+  </data>
+  <data name="Hello" xml:space="preserve">
+    <value>Xin chào</value>
+  </data>
+  <data name="HelpCenter" xml:space="preserve">
+    <value>Trung tâm trợ giúp</value>
+  </data>
+  <data name="HomeBannerAlt" xml:space="preserve">
+    <value>Banner trang chủ</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Trang chủ</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Thông tin</value>
+  </data>
+  <data name="InvalidPassengerValue" xml:space="preserve">
+    <value>Giá trị không hợp lệ. Vui lòng kiểm tra số hành khách và số ghế trống.</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Tiếng Việt</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>Tiếng Anh</value>
+  </data>
+  <data name="LanguageVietnamese" xml:space="preserve">
+    <value>Tiếng Việt</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="LoginError" xml:space="preserve">
+    <value>Sai tên đăng nhập hoặc mật khẩu.</value>
+  </data>
+  <data name="LoginHeading" xml:space="preserve">
+    <value>Đăng nhập hệ thống</value>
+  </data>
+  <data name="LoginNowLinkText" xml:space="preserve">
+    <value>Đăng nhập ngay</value>
+  </data>
+  <data name="LoginTitle" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Login_ErrorAccPass" xml:space="preserve">
+    <value>Tài khoản hay mật khẩu không đúng</value>
+  </data>
+  <data name="Login_ErrorAccPass1" xml:space="preserve">
+    <value>Tên đăng nhập hoặc mật khẩu không đúng!</value>
+  </data>
+  <data name="Login_PasswordRequired" xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu</value>
+  </data>
+  <data name="Login_UsernameRequired" xml:space="preserve">
+    <value>Vui lòng nhập tên đăng nhập</value>
+  </data>
+  <data name="LogoAlt" xml:space="preserve">
+    <value>Logo FlyBooking</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+  <data name="MapAlt" xml:space="preserve">
+    <value>Bản đồ</value>
+  </data>
+  <data name="NewPasswordLabel" xml:space="preserve">
+    <value>Mật khẩu mới</value>
+  </data>
+  <data name="NoAccountQuestion" xml:space="preserve">
+    <value>Chưa có tài khoản?</value>
+  </data>
+  <data name="NoAccountRegister" xml:space="preserve">
+    <value>Chưa có tài khoản? Đăng ký</value>
+  </data>
+  <data name="NoFlightAlt" xml:space="preserve">
+    <value>Không có chuyến bay phù hợp</value>
+  </data>
+  <data name="NoFlightSuggestion" xml:space="preserve">
+    <value>Vui lòng thay đổi thông tin tìm kiếm và thử lại.</value>
+  </data>
+  <data name="NoFlightTitle" xml:space="preserve">
+    <value>Không có chuyến bay phù hợp</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="NotificationEmpty" xml:space="preserve">
+    <value>Hiện chưa có thông báo nào.</value>
+  </data>
+  <data name="NotificationTitle" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="NotLoggedInWarning" xml:space="preserve">
+    <value>Bạn chưa đăng nhập! Vui lòng đăng nhập để tiếp tục.</value>
+  </data>
+  <data name="OrderDate" xml:space="preserve">
+    <value>Ngày đặt</value>
+  </data>
+  <data name="OrderDetails_FlightUpdatingError" xml:space="preserve">
+    <value>Chuyến bay đang được cập nhật, vui lòng thử lại sau</value>
+  </data>
+  <data name="OrderFailedMessage" xml:space="preserve">
+    <value>Mã đơn vé máy bay #{0} của bạn đã xử lý thất bại.</value>
+  </data>
+  <data name="OrderFailedStatus" xml:space="preserve">
+    <value>Thất bại</value>
+  </data>
+  <data name="OrderId" xml:space="preserve">
+    <value>Mã đơn</value>
+  </data>
+  <data name="OrderPendingMessage" xml:space="preserve">
+    <value>Mã đơn vé máy bay #{0} của bạn đang xử lý.</value>
+  </data>
+  <data name="OrderPendingStatus" xml:space="preserve">
+    <value>Chờ xác nhận</value>
+  </data>
+  <data name="OrderSuccessMessage" xml:space="preserve">
+    <value>Mã đơn vé máy bay #{0} của bạn đã xử lý thành công.</value>
+  </data>
+  <data name="OrderSuccessStatus" xml:space="preserve">
+    <value>Thành công</value>
+  </data>
+  <data name="OrderUnknownStatusMessage" xml:space="preserve">
+    <value>Mã đơn vé máy bay #{0} có trạng thái: {1}.</value>
+  </data>
+  <data name="Partners" xml:space="preserve">
+    <value>Đối tác</value>
+  </data>
+  <data name="PassengerCount" xml:space="preserve">
+    <value>Số hành khách</value>
+  </data>
+  <data name="PassengerCountLabel" xml:space="preserve">
+    <value>Số hành khách</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>Nhập mật khẩu</value>
+  </data>
+  <data name="Payment1" xml:space="preserve">
+    <value>&lt;b&gt;Thanh toán bằng tiền mặt tại văn phòng HuflitFlyBooking:&lt;/b&gt; Sau khi đặt hàng thành công, quý khách vui lòng qua văn phòng Fly Corp để thanh toán và nhận vé.</value>
+  </data>
+  <data name="Payment2" xml:space="preserve">
+    <value>&lt;b&gt;Thanh toán qua OnePay:&lt;/b&gt; OnePay chấp nhận thanh toán cho thẻ quốc tế Visa, và thẻ nội địa của các ngân hàng Việt Nam.</value>
+  </data>
+  <data name="Payment3" xml:space="preserve">
+    <value>&lt;b&gt;Thanh toán qua chuyển khoản:&lt;/b&gt; Quý khách có thể thanh toán bằng cách chuyển khoản trực tiếp tại ngân hàng, qua thẻ ATM hoặc Internet Banking.</value>
+  </data>
+  <data name="PaymentConfirmedButton" xml:space="preserve">
+    <value>Xác nhận đã thanh toán</value>
+  </data>
+  <data name="PersonalInfoMenu" xml:space="preserve">
+    <value>Thông tin cá nhân</value>
+  </data>
+  <data name="PhoneLabel" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="PhonePlaceholder" xml:space="preserve">
+    <value>VD: 0987654321</value>
+  </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Lên kế hoạch</value>
+  </data>
+  <data name="PricePerSeat" xml:space="preserve">
+    <value>Giá vé / 1 ghế</value>
+  </data>
+  <data name="PriorityService" xml:space="preserve">
+    <value>Dịch vụ ưu tiên</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Chính sách bảo mật</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Hồ sơ</value>
+  </data>
+  <data name="Profile_AddressRequired" xml:space="preserve">
+    <value>Vui lòng chọn địa chỉ.</value>
+  </data>
+  <data name="Profile_CurrentPasswordRequired" xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu hiện tại.</value>
+  </data>
+  <data name="Profile_CurrentPasswordWrong" xml:space="preserve">
+    <value>Mật khẩu hiện tại không đúng.</value>
+  </data>
+  <data name="Profile_EmailExists" xml:space="preserve">
+    <value>Địa chỉ email này đã được người dùng khác sử dụng.</value>
+  </data>
+  <data name="Profile_GenderRequired" xml:space="preserve">
+    <value>Vui lòng chọn giới tính.</value>
+  </data>
+  <data name="Profile_NewPasswordConfirmNotMatch" xml:space="preserve">
+    <value>Mật khẩu mới và xác nhận mật khẩu không khớp.</value>
+  </data>
+  <data name="Profile_NewPasswordMinLength" xml:space="preserve">
+    <value>Mật khẩu mới phải từ 6 ký tự trở lên.</value>
+  </data>
+  <data name="Profile_NewPasswordRequired" xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu mới.</value>
+  </data>
+  <data name="Profile_Phone10Digits" xml:space="preserve">
+    <value>Số điện thoại phải gồm đúng 10 chữ số.</value>
+  </data>
+  <data name="Profile_UpdateSuccessMessage" xml:space="preserve">
+    <value>Cập nhật thông tin thành công!</value>
+  </data>
+  <data name="QrCodeAlt" xml:space="preserve">
+    <value>Mã QR dùng để xác thực thanh toán</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Đăng ký</value>
+  </data>
+  <data name="RegisterButton" xml:space="preserve">
+    <value>Đăng ký tài khoản</value>
+  </data>
+  <data name="RegisterHeading" xml:space="preserve">
+    <value>Đăng ký tài khoản mới</value>
+  </data>
+  <data name="RegisterNowLinkText" xml:space="preserve">
+    <value>Đăng kí ngay</value>
+  </data>
+  <data name="RegisterTitle" xml:space="preserve">
+    <value>Đăng ký tài khoản</value>
+  </data>
+  <data name="Register_AddressRequired" xml:space="preserve">
+    <value>Vui lòng chọn địa chỉ.</value>
+  </data>
+  <data name="Register_EmailExists" xml:space="preserve">
+    <value>Địa chỉ email này đã được sử dụng.</value>
+  </data>
+  <data name="Register_GenderRequired" xml:space="preserve">
+    <value>Vui lòng chọn giới tính.</value>
+  </data>
+  <data name="Register_Phone10Digits" xml:space="preserve">
+    <value>Số điện thoại phải gồm đúng 10 chữ số.</value>
+  </data>
+  <data name="Register_SuccessMessage" xml:space="preserve">
+    <value>Đăng ký thành công! Vui lòng đăng nhập.</value>
+  </data>
+  <data name="Register_UsernameExists" xml:space="preserve">
+    <value>Tên đăng nhập này đã tồn tại.</value>
+  </data>
+  <data name="SaveChangesButton" xml:space="preserve">
+    <value>Lưu thay đổi</value>
+  </data>
+  <data name="SearchFlights" xml:space="preserve">
+    <value>Tìm kiếm chuyến bay</value>
+  </data>
+  <data name="SearchResultHeading" xml:space="preserve">
+    <value>Kết quả tìm kiếm chuyến bay</value>
+  </data>
+  <data name="SearchResultTitle" xml:space="preserve">
+    <value>Kết quả tìm kiếm chuyến bay</value>
+  </data>
+  <data name="SeatInfoHeading" xml:space="preserve">
+    <value>Thông tin ghế</value>
+  </data>
+  <data name="SelectedSeats" xml:space="preserve">
+    <value>Ghế đã chọn</value>
+  </data>
+  <data name="ShowPasswordButton" xml:space="preserve">
+    <value>Hiện</value>
+  </data>
+  <data name="Signin" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Signup" xml:space="preserve">
+    <value>Đăng ký</value>
+  </data>
+  <data name="SiteMap" xml:space="preserve">
+    <value>Sơ đồ website</value>
+  </data>
+  <data name="SortByDepartureTime" xml:space="preserve">
+    <value>Thời gian khởi hành</value>
+  </data>
+  <data name="SortByDuration" xml:space="preserve">
+    <value>Thời gian bay</value>
+  </data>
+  <data name="SortByPriceAsc" xml:space="preserve">
+    <value>Giá vé (tăng dần)</value>
+  </data>
+  <data name="SortByPriceDesc" xml:space="preserve">
+    <value>Giá vé (giảm dần)</value>
+  </data>
+  <data name="SortPlaceholder" xml:space="preserve">
+    <value>Sắp xếp theo...</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="StatusProcessing" xml:space="preserve">
+    <value>Đang xử lý</value>
+  </data>
+  <data name="Support" xml:space="preserve">
+    <value>Hỗ trợ</value>
+  </data>
+  <data name="Terms" xml:space="preserve">
+    <value>Điều khoản sử dụng</value>
+  </data>
+  <data name="TicketConfirmTitle" xml:space="preserve">
+    <value>Xác nhận đặt vé</value>
+  </data>
+  <data name="TicketLookup" xml:space="preserve">
+    <value>Tra cứu vé</value>
+  </data>
+  <data name="TicketMethod1" xml:space="preserve">
+    <value>&lt;b&gt;Trực tiếp trên website – nhanh nhất và tiện lợi nhất&lt;/b&gt;</value>
+  </data>
+  <data name="TicketMethod2" xml:space="preserve">
+    <value>&lt;b&gt;Qua chat (Zalo, Facebook, Messenger, Instagram)&lt;/b&gt;</value>
+  </data>
+  <data name="TicketMethod3" xml:space="preserve">
+    <value>&lt;b&gt;Gọi điện thoại cho HuflitFlyBooking&lt;/b&gt;</value>
+  </data>
+  <data name="TicketMethod3_Detail" xml:space="preserve">
+    <value>Tổng đài: (+84) 123 456 789 – (+84) 111 222 333</value>
+  </data>
+  <data name="TicketMethod4" xml:space="preserve">
+    <value>&lt;b&gt;Đến trực tiếp văn phòng HuflitFlyBooking&lt;/b&gt;</value>
+  </data>
+  <data name="TicketMethod4_Detail" xml:space="preserve">
+    <value>Địa chỉ: Quốc lộ 22, xã Tân Xuân, huyện Hóc Môn, TP. Hồ Chí Minh</value>
+  </data>
+  <data name="Title_PaymentMethods" xml:space="preserve">
+    <value>CÁC HÌNH THỨC THANH TOÁN</value>
+  </data>
+  <data name="Title_TicketMethods" xml:space="preserve">
+    <value>CÁC HÌNH THỨC MUA VÉ MÁY BAY GIÁ RẺ</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>Đến</value>
+  </data>
+  <data name="TotalAmount" xml:space="preserve">
+    <value>Tổng tiền</value>
+  </data>
+  <data name="TotalFareLabel" xml:space="preserve">
+    <value>Tổng giá vé</value>
+  </data>
+  <data name="TravelGuide" xml:space="preserve">
+    <value>Cẩm nang du lịch</value>
+  </data>
+  <data name="TripInfo" xml:space="preserve">
+    <value>Thông tin chuyến đi</value>
+  </data>
+  <data name="UserIdLabel" xml:space="preserve">
+    <value>Mã người dùng</value>
+  </data>
+  <data name="UsernameLabel" xml:space="preserve">
+    <value>Tên đăng nhập</value>
+  </data>
+  <data name="UsernamePlaceholder" xml:space="preserve">
+    <value>Nhập tên đăng nhập</value>
+  </data>
+  <data name="UsernameRegisterPlaceholder" xml:space="preserve">
+    <value>Nhập username (6–20 ký tự)</value>
+  </data>
+  <data name="ViewHistory" xml:space="preserve">
+    <value>Lịch sử xem</value>
+  </data>
+  <data name="ViewInfo" xml:space="preserve">
+    <value>Xem thông tin</value>
+  </data>
+  <data name="ViewInfoHeading" xml:space="preserve">
+    <value>Thông tin cá nhân</value>
+  </data>
+  <data name="ViewInfoTitle" xml:space="preserve">
+    <value>Thông tin cá nhân</value>
+  </data>
+</root>

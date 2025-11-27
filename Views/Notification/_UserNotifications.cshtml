@@ -1,0 +1,55 @@
+﻿@using Resources
+@using System.Globalization
+@model List<FlyBooking_DoAn.Models.ThanhToan>
+
+@if (Model == null || !Model.Any())
+{
+    <p>@Messages.NotificationEmpty</p>
+}
+else
+{
+    <ul class="list-group">
+
+        @foreach (var noti in Model)
+        {
+            // Chuẩn hóa tiếng Việt
+            var rawStatus = (noti.TrangThai ?? "")
+                    .Trim();
+            var normalized = rawStatus.ToLower(new CultureInfo("vi-VN"));
+
+            string badgeClass;
+            string statusText;
+            string message;
+
+            if (normalized == "chờ xác nhận")
+            {
+                badgeClass = "warning";
+                statusText = Messages.OrderPendingStatus;
+                message = string.Format(Messages.OrderPendingMessage, noti.MaDon);
+            }
+
+            else if (normalized == "thất bại")
+            {
+                badgeClass = "danger";
+                statusText = Messages.OrderFailedStatus;
+                message = string.Format(Messages.OrderFailedMessage, noti.MaDon);
+            }
+            else
+            {
+                badgeClass = "success";
+                statusText = Messages.OrderSuccessStatus;
+                message = string.Format(Messages.OrderSuccessMessage, noti.MaDon);
+            }
+
+            <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div class="ms-2 me-auto">
+                    <div class="fw-bold">@message</div>
+                    <small class="text-muted">@noti.NgayThanhToan</small>
+                </div>
+                <span class="badge bg-@badgeClass rounded-pill">
+                    @statusText
+                </span>
+            </li>
+        }
+    </ul>
+}

@@ -1,0 +1,34 @@
+﻿@using Resources
+@model List<FlyBooking_DoAn.Models.DonDatVe>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = Messages.AdminBookingHistoryTitle;
+}
+
+<h2>@Messages.AdminBookingHistoryHeading</h2>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>@Messages.OrderId</th>
+                <th>@Messages.OrderDate</th>
+                <th>@Messages.CustomerId</th>
+                <th>@Messages.TotalAmount</th>
+                <th>@Messages.Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.MaDon</td>
+                    <td>@item.NgayDat?.ToString("dd/MM/yyyy")</td>
+                    <td>@item.MaND</td>
+                    <td>@item.TongTien?.ToString("N0") VNĐ</td>
+                    <td>@item.TrangThai</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

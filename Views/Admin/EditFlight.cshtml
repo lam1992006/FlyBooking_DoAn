@@ -1,0 +1,77 @@
+﻿@model FlyBooking_DoAn.Models.ChuyenBay
+
+@{
+    ViewBag.Title = "Sửa chuyến bay";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<h3>Sửa thông tin chuyến bay</h3>
+<hr />
+
+@using (Html.BeginForm("EditFlight", "Admin", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.MaChuyenBay)
+
+    <div class="mb-3">
+        <label class="form-label">Mã chuyến bay</label>
+        <input class="form-control" value="@Model.MaChuyenBay" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Hãng hàng không</label>
+        @Html.DropDownListFor(m => m.MaHang,
+            (SelectList)ViewBag.HangList,
+            "-- Chọn hãng --",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.MaHang, null, new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Sân bay đi</label>
+        @Html.DropDownListFor(m => m.SanBayDi,
+            (SelectList)ViewBag.SanBayList,
+            "-- Chọn sân bay đi --",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.SanBayDi, null, new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Sân bay đến</label>
+        @Html.DropDownListFor(m => m.SanBayDen,
+            (SelectList)ViewBag.SanBayList,
+            "-- Chọn sân bay đến --",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.SanBayDen, null, new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Giờ khởi hành</label>
+        @Html.TextBoxFor(m => m.GioKhoiHanh, "{0:yyyy-MM-ddTHH:mm}",
+            new { @class = "form-control", type = "datetime-local" })
+        @Html.ValidationMessageFor(m => m.GioKhoiHanh, null, new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Giờ đến</label>
+        @Html.TextBoxFor(m => m.GioDen, "{0:yyyy-MM-ddTHH:mm}",
+            new { @class = "form-control", type = "datetime-local" })
+        @Html.ValidationMessageFor(m => m.GioDen, null, new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Giá vé cơ bản</label>
+        @Html.TextBoxFor(m => m.GiaVeCoBan,
+            new { @class = "form-control", type = "number", step = "1000", min = "0" })
+        @Html.ValidationMessageFor(m => m.GiaVeCoBan, null, new { @class = "text-danger" })
+    </div>
+
+    <p class="text-muted">
+        Lưu ý: Hãy kiểm tra thật kĩ thông tin trước khi chỉnh sửa
+    </p>
+
+    <button type="submit" class="btn btn-success">Lưu thay đổi</button>
+
+    <a href="@Url.Action("FlightList", "Admin")" class="btn btn-secondary">Quay lại</a>
+}

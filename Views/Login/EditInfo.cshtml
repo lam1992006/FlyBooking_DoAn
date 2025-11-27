@@ -1,0 +1,152 @@
+﻿@using Resources
+@model FlyBooking_DoAn.Models.ProfileViewModel
+@{
+    ViewBag.Title = Messages.EditInfoTitle;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card shadow p-4">
+        <h3 class="text-center mb-4">@Messages.EditInfoHeading</h3>
+        <hr />
+
+        @using (Html.BeginForm("EditInfo", "Login", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.MaND)
+            @Html.HiddenFor(m => m.TenDangNhap)
+
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger mt-2" })
+
+            <div class="row">
+                <div class="col-md-6">
+                    <!-- Tên đăng nhập (readonly) -->
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(m => m.TenDangNhap, Messages.UsernameLabel)
+                        @Html.TextBoxFor(m => m.TenDangNhap, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+
+                    <!-- Họ tên -->
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(m => m.HoTen, Messages.FullNameLabel)
+                        @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.HoTen, "", new { @class = "text-danger" })
+                    </div>
+
+                    <!-- Giới tính: chỉ Nam / Nữ -->
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(m => m.GioiTinh, Messages.GenderLabel)
+                        @Html.DropDownListFor(
+                            m => m.GioiTinh,
+                            new List<SelectListItem>
+                            {
+                                new SelectListItem { Text = Messages.GenderMale, Value = "Nam" },
+                                new SelectListItem { Text = Messages.GenderFemale, Value = "Nữ" }
+                            },
+                            Messages.GenderPlaceholder,
+                            new { @class = "form-control" }
+                        )
+                        @Html.ValidationMessageFor(m => m.GioiTinh, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <!-- Ngày sinh: không cho chọn > hôm nay -->
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(m => m.NgaySinh, Messages.BirthDateLabel)
+                        @Html.TextBoxFor(
+                            m => m.NgaySinh,
+                            "{0:yyyy-MM-dd}",
+                            new
+                            {
+                                @class = "form-control",
+                                type = "date",
+                                max = DateTime.Today.ToString("yyyy-MM-dd")
+                            })
+                        @Html.ValidationMessageFor(m => m.NgaySinh, "", new { @class = "text-danger" })
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(m => m.Email, Messages.EmailLabel)
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                    </div>
+
+                    <!-- Số điện thoại: 10 số -->
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(m => m.SoDienThoai, Messages.PhoneLabel)
+                        @Html.TextBoxFor(
+                            m => m.SoDienThoai,
+                            new
+                            {
+                                @class = "form-control",
+                                maxlength = "10",
+                                onkeypress = "return event.charCode>=48 && event.charCode<=57",
+                                placeholder = Messages.PhonePlaceholder
+                            })
+                        @Html.ValidationMessageFor(m => m.SoDienThoai, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <!-- Địa chỉ: dropdown -->
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.DiaChi, Messages.AddressLabel)
+                @Html.DropDownListFor(
+                    m => m.DiaChi,
+                    new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = Messages.Address_Hanoi,      Value = "Hà Nội" },
+                        new SelectListItem { Text = Messages.Address_HCMC,       Value = "TP HCM" },
+                        new SelectListItem { Text = Messages.Address_Hue,        Value = "Huế" },
+                        new SelectListItem { Text = Messages.Address_BacNinh,    Value = "Bắc Ninh" },
+                        new SelectListItem { Text = Messages.Address_BinhDuong,  Value = "Bình Dương" },
+                        new SelectListItem { Text = Messages.Address_DaNang,     Value = "Đà Nẵng" },
+                        new SelectListItem { Text = Messages.Address_DongNai,    Value = "Đồng Nai" }
+                    },
+                    Messages.AddressPlaceholder,
+                    new { @class = "form-control" }
+                )
+                @Html.ValidationMessageFor(m => m.DiaChi, "", new { @class = "text-danger" })
+            </div>
+
+            <hr />
+
+            <!-- KHU VỰC ĐỔI MẬT KHẨU -->
+            <h5 class="mt-3 mb-3">@Messages.ChangePasswordHeading</h5>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group mb-3">
+                        <label for="MatKhauHienTai">@Messages.CurrentPasswordLabel</label>
+                        <input type="password" name="MatKhauHienTai" id="MatKhauHienTai" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group mb-3">
+                        <label for="MatKhauMoi">@Messages.NewPasswordLabel</label>
+                        <input type="password" name="MatKhauMoi" id="MatKhauMoi" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group mb-3">
+                        <label for="XacNhanMatKhauMoi">@Messages.ConfirmNewPasswordLabel</label>
+                        <input type="password" name="XacNhanMatKhauMoi" id="XacNhanMatKhauMoi" class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary me-2">@Messages.SaveChangesButton</button>
+                <a href="@Url.Action("ViewInfo", "Login")" class="btn btn-secondary">@Messages.CancelButton</a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

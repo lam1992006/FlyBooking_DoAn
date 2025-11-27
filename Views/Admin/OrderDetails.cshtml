@@ -1,0 +1,77 @@
+﻿@model FlyBooking_DoAn.Models.OrderDetailVM
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Chi tiết Đơn hàng: #@Model.ThongTinDon.MaDon</h2>
+    <a href="@Url.Action("OrderList", "Admin")" class="btn btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i> Quay lại
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Thông tin khách hàng</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Họ tên:</strong> @Model.ThongTinDon.TenKhachHang</p>
+                <p><strong>Ngày đặt:</strong> @Model.ThongTinDon.NgayDat.ToString("dd/MM/yyyy HH:mm")</p>
+                <p><strong>Trạng thái:</strong> <span class="fw-bold">@Model.ThongTinDon.TrangThai</span></p>
+                <h4 class="text-danger mt-3">Tổng: @Model.ThongTinDon.TongTien.ToString("N0") đ</h4>
+            </div>
+        </div>
+
+        @if (Model.ThongTinDon.TrangThai != "Thành công" && Model.ThongTinDon.TrangThai != "Đã hủy")
+        {
+            <div class="d-grid gap-2">
+                @using (Html.BeginForm("ApproveOrder", "Admin", FormMethod.Post))
+                {
+                    @Html.Hidden("id", Model.ThongTinDon.MaDon)
+                    <button class="btn btn-success w-100 mb-2">Duyệt Đơn Hàng Ngay</button>
+                }
+                @using (Html.BeginForm("CancelOrder", "Admin", FormMethod.Post))
+                {
+                    @Html.Hidden("id", Model.ThongTinDon.MaDon)
+                    <button class="btn btn-outline-danger w-100">Hủy Đơn Hàng</button>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">Danh sách Vé máy bay (@Model.DanhSachVe.Count vé)</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>Mã Vé</th>
+                            <th>Chuyến Bay</th>
+                            <th>Hành Trình</th>
+                            <th>Ghế</th>
+                            <th>Giá Vé</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ve in Model.DanhSachVe)
+                        {
+                            <tr>
+                                <td>@ve.MaVe</td>
+                                <td>@ve.MaChuyenBay</td>
+                                <td>@ve.TenSanBayDi <i class="fa-solid fa-arrow-right mx-1"></i> @ve.TenSanBayDen</td>
+                                <td><span class="badge bg-secondary">@ve.MaGhe</span></td>
+                                <td>@ve.GiaVe.ToString("N0") đ</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

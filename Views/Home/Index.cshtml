@@ -1,0 +1,163 @@
+﻿@using Resources
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = Messages.HomeTitle;
+}
+
+<!-- Banner -->
+<div class="container-fluid p-0 bg-black">
+    <div class="text-center">
+        <img style="width: 100%; height: 280px;"
+             src="@Url.Content("~/Content/images/TrangChu.png")"
+             alt="@Messages.HomeBannerAlt"
+             class="img-fluid" />
+    </div>
+</div>
+
+<!-- Tìm kiếm  -->
+<form action="/Booking/Search" method="get">
+    <div class="booking-search p-3 rounded shadow bg-white d-flex align-items-center justify-content-between flex-wrap">
+
+        <input type="hidden" name="from" id="fromHidden" />
+        <input type="hidden" name="to" id="toHidden" />
+
+        <div class="form-group me-3 position-relative" style="flex:1; min-width:250px;">
+            <label for="departurePlace" class="form-label">
+                <i class="fa fa-map-marker"></i> @Messages.DeparturePlace
+            </label>
+            <input id="departurePlace" class="form-control" placeholder="@Messages.DeparturePlacePlaceholder" autocomplete="off" />
+            <ul id="departureList" class="list-group position-absolute w-100"
+                style="z-index:1000; display:none; max-height:200px; overflow-y:auto;"></ul>
+        </div>
+
+        <div class="form-group me-3 position-relative" style="flex:1; min-width:250px;">
+            <label for="arrivalPlace" class="form-label">
+                <i class="fa fa-map-marker"></i> @Messages.ArrivalPlace
+            </label>
+            <input id="arrivalPlace" class="form-control" placeholder="@Messages.ArrivalPlacePlaceholder" autocomplete="off" />
+            <ul id="arrivalList" class="list-group position-absolute w-100"
+                style="z-index:1000; display:none; max-height:200px; overflow-y:auto;"></ul>
+        </div>
+
+        <div class="form-group me-3" style="width: 200px;">
+            <label for="departureDate" class="form-label">
+                <i class="fa fa-calendar"></i> @Messages.DepartureDate
+            </label>
+            <input id="departureDate" name="date" type="date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+        </div>
+
+        <div class="form-group me-3">
+            <input type="checkbox" id="coTreEm" name="coTreEm" value="true" />
+            <label for="coTreEm">@Messages.HasChildren</label>
+        </div>
+
+        <button type="submit" class="btn btn-warning fw-bold" style="height: 60px; white-space: nowrap;">
+            @Messages.SearchFlights
+        </button>
+    </div>
+</form>
+
+
+
+<div class="container mt-5 home-index">
+    <div class="row">
+        <!-- Cột trái -->
+        <div class="col-md-6">
+            <h2 class="section-title">@Messages.Title_TicketMethods</h2>
+            <ol class="custom-list">
+                <li>@Html.Raw(Messages.TicketMethod1)</li>
+                <li>@Html.Raw(Messages.TicketMethod2)</li>
+                <li>
+                    @Html.Raw(Messages.TicketMethod3)
+                    <ul>
+                        <li>@Messages.TicketMethod3_Detail</li>
+                    </ul>
+                </li>
+                <li>
+                    @Html.Raw(Messages.TicketMethod4)
+                    <ul>
+                        <li>@Messages.TicketMethod4_Detail</li>
+                    </ul>
+                </li>
+            </ol>
+            <div class="map-box text-center">
+                <img src="@Url.Content("~/Content/Images/Home_map.png")"
+                     alt="@Messages.MapAlt"
+                     class="img-fluid map-image" />
+            </div>
+        </div>
+
+        <!-- Cột phải -->
+        <div class="col-md-6">
+            <h2 class="section-title">@Messages.Title_PaymentMethods</h2>
+            <ul class="custom-list">
+                <li>@Html.Raw(Messages.Payment1)</li>
+                <li>@Html.Raw(Messages.Payment3)</li>
+            </ul>
+            <div class="banks-box text-center">
+                <img src="@Url.Content("~/Content/Images/Home_bank.png")"
+                     alt="@Messages.BanksAlt"
+                     class="img-fluid bank-image" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <!-- Gọi danh sách sân bay -->
+    <script src="~/Scripts/airports.js"></script>
+
+    <script>
+        function setupAirportInput(inputId, listId) {
+            const input = document.getElementById(inputId);
+            const list = document.getElementById(listId);
+
+            input.addEventListener('focus', () => renderList(''));
+            input.addEventListener('input', (e) => renderList(e.target.value));
+            document.addEventListener('click', (e) => {
+                if (!list.contains(e.target) && e.target !== input)
+                    list.style.display = 'none';
+            });
+
+            function renderList(keyword) {
+                list.innerHTML = '';
+                const filtered = airports.filter(a =>
+                    a.city.toLowerCase().includes(keyword.toLowerCase()) ||
+                    a.code.toLowerCase().includes(keyword.toLowerCase())
+                );
+                filtered.forEach(a => {
+                    const li = document.createElement('li');
+                    li.className = 'list-group-item list-group-item-action';
+                    li.innerHTML = `<strong>${a.city}</strong> - ${a.name}
+                                                <span class="text-muted float-end">${a.code}</span>`;
+                    li.onclick = () => {
+                        input.value = `${a.city} (${a.code})`;
+                        list.style.display = 'none';
+
+                        // GÁN MÃ SÂN BAY CHO HIDDEN FIELD
+                        if (inputId === 'departurePlace') {
+                            document.getElementById('fromHidden').value = a.code;
+                        }
+                        else if (inputId === 'arrivalPlace') {
+                            document.getElementById('toHidden').value = a.code;
+                        }
+                    };
+
+                    list.appendChild(li);
+                });
+                list.style.display = filtered.length > 0 ? 'block' : 'none';
+            }
+        }
+
+        setupAirportInput('departurePlace', 'departureList');
+        setupAirportInput('arrivalPlace', 'arrivalList');
+    </script>
+}
+
+@if (TempData["SuccessAlert"] != null)
+{
+    <script>
+      alert('@TempData["SuccessAlert"]');
+    </script>
+}

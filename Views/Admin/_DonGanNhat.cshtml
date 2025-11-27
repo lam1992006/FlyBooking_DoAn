@@ -1,0 +1,53 @@
+﻿@model List<FlyBooking_DoAn.Models.DonGanNhatVM>
+
+<div class="card p-3 shadow-sm">
+    <h4><i class="fa fa-file-text-o"></i> Đơn đặt vé gần nhất</h4>
+
+    @* Nếu không có dữ liệu *@
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info mt-3">
+            Không có đơn đặt vé nào gần đây.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách</th>
+                    <th>Chuyến bay</th>
+                    <th>Số vé</th>
+                    <th>Tổng tiền</th>
+                    <th>Giờ</th>
+                    <th>TT</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.MaDon</td>
+                        <td>@item.TenKhach</td>
+                        <td>@item.MaChuyenBay</td>
+                        <td>@item.SoLuongVe</td>
+                        <td>@item.TongTien.ToString("N0") đ</td>
+                        <td>@item.NgayDat.ToString("HH:mm")</td>
+                        <td>
+                            @if (item.TrangThai == "Đã thanh toán")
+                            {
+                                <span class="text-success">✔</span>
+                            }
+                            else
+                            {
+                                <span class="text-warning">⌛</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

@@ -1,0 +1,22 @@
+﻿@model List<FlyBooking_DoAn.Models.ThongBaoVM>
+
+<div class="card p-3 shadow-sm" style="min-height: 260px;">
+    <h4><i class="fa fa-bell-o"></i> Thông báo realtime</h4>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-light mt-3">
+            Không có thông báo nào.
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <div class="alert alert-light border mt-2">
+                <small>@item.ThoiGian.ToString("HH:mm dd/MM")</small><br />
+                @item.NoiDung
+            </div>
+        }
+    }
+</div>
